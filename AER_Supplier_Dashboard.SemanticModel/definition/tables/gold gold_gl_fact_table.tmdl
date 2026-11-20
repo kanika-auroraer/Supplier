@@ -1,0 +1,253 @@
+table 'gold gold_gl_fact_table'
+	lineageTag: d3c3c1cd-30f7-4dcb-a264-572db275b21d
+
+	column gje_recid
+		dataType: int64
+		formatString: 0
+		lineageTag: c571af41-d15d-4838-9a76-495cf5130659
+		summarizeBy: sum
+		sourceColumn: gje_recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column gje_journalnumber
+		dataType: string
+		lineageTag: 4227548b-f051-4e64-a232-dfb0fc4feb06
+		summarizeBy: none
+		sourceColumn: gje_journalnumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column gje_subledgervoucher
+		dataType: string
+		lineageTag: 5ef59503-5c3b-4f95-8fa2-f41823eb1b0e
+		summarizeBy: none
+		sourceColumn: gje_subledgervoucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column gje_ledger
+		dataType: int64
+		formatString: 0
+		lineageTag: 61d1521f-37cb-4296-b251-62b3b86ae6ff
+		summarizeBy: sum
+		sourceColumn: gje_ledger
+
+		annotation SummarizationSetBy = Automatic
+
+	column gje_accountingdate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 089ee8bf-6b36-4928-9a1c-09b2f6731e1e
+		summarizeBy: none
+		sourceColumn: gje_accountingdate
+
+		variation Variation
+			isDefault
+			relationship: bccb66b1-abeb-4163-b7dc-eeb46c2d6939
+			defaultHierarchy: LocalDateTable_7379416d-4fff-4f1f-ab13-5d7a3f37b7fe.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column gjae_recid
+		dataType: int64
+		formatString: 0
+		lineageTag: b13bf2eb-6a55-4797-a347-ba3d3db293d8
+		summarizeBy: sum
+		sourceColumn: gjae_recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column postingtype
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ec0c2d8-d6b7-4038-8d4c-52812c67173d
+		summarizeBy: sum
+		sourceColumn: postingtype
+
+		annotation SummarizationSetBy = Automatic
+
+	column ledger_account
+		dataType: string
+		lineageTag: 15a764cd-3481-410c-a987-90d8f9877dd0
+		summarizeBy: none
+		sourceColumn: ledger_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column ledger_dimension
+		dataType: string
+		lineageTag: 83423591-ed52-4147-a7ff-46a12cc52969
+		summarizeBy: none
+		sourceColumn: ledger_dimension
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 2b6005ff-a6ce-437c-9f9e-a811ef001665
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column gjae_created_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 968a629c-9662-4b8c-a4cd-dc307557a497
+		summarizeBy: none
+		sourceColumn: gjae_created_datetime
+
+		variation Variation
+			isDefault
+			relationship: 50db6b11-9678-43e1-9094-e8d249b36ff3
+			defaultHierarchy: LocalDateTable_cddfd315-2e3c-43ae-bf93-604b63dd0ed9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column gjae_modified_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c9885a92-949e-4dab-a928-dfedc00d780e
+		summarizeBy: none
+		sourceColumn: gjae_modified_datetime
+
+		variation Variation
+			isDefault
+			relationship: d749e8f1-8766-463e-ab03-725f03041933
+			defaultHierarchy: LocalDateTable_de58c4c9-b5b1-4f7c-8516-e42452e0dce7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column gjae_created_transid
+		dataType: int64
+		formatString: 0
+		lineageTag: c2f55715-8881-4a34-96cb-247f6281188f
+		summarizeBy: sum
+		sourceColumn: gjae_created_transid
+
+		annotation SummarizationSetBy = Automatic
+
+	column generaljournalentry
+		dataType: int64
+		formatString: 0
+		lineageTag: 91caed11-f541-4b2f-9027-156137b555d4
+		summarizeBy: sum
+		sourceColumn: generaljournalentry
+
+		annotation SummarizationSetBy = Automatic
+
+	column transactioncurrencycode
+		dataType: string
+		lineageTag: 7eae263a-a1c3-4168-b81b-7e7de772ab70
+		summarizeBy: none
+		sourceColumn: transactioncurrencycode
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_currency_amount
+		dataType: double
+		lineageTag: 59f41e7d-2ae2-462d-b70b-1d44c708ee19
+		summarizeBy: sum
+		sourceColumn: transaction_currency_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accounting_currency_amount
+		dataType: double
+		lineageTag: b626c6d4-4d10-47e5-a342-4efc2d80c9de
+		summarizeBy: sum
+		sourceColumn: accounting_currency_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reporting_currency_amount
+		dataType: double
+		lineageTag: 0fba8278-a3fc-44b9-9508-ee4f960855ff
+		summarizeBy: sum
+		sourceColumn: reporting_currency_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Main_account
+		dataType: int64
+		formatString: 0
+		lineageTag: ce6dfdcf-a6d5-4a7b-b456-df288ba11e98
+		summarizeBy: sum
+		sourceColumn: Main_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: c83eef25-fb0f-47cc-b325-63b22aabf23d
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Office
+		dataType: string
+		lineageTag: 98ba0689-c747-4098-8230-2eafe321f746
+		summarizeBy: none
+		sourceColumn: Office
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost_centre
+		dataType: string
+		lineageTag: 44e73522-3be9-4790-a0fb-d75806940c9e
+		summarizeBy: none
+		sourceColumn: Cost_centre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: 887565c8-74bb-4e07-bafd-70aafb084eae
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 90d0e5b3-236d-4d64-8eff-e79f6ad37256
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		lineageTag: 9a4f15d0-494b-4304-b691-b3941a28afe8
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold gold_gl_fact_table' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-k4znyndhhdeevnndpa3kd6x4gu.datawarehouse.fabric.microsoft.com", "fpa"),
+				    gold_gold_gl_fact_table = Source{[Schema="gold",Item="gold_gl_fact_table"]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(gold_gold_gl_fact_table, "ledger_account", "ledger_account - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column", "ledger_account - Copy", Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv), {"ledger_account - Copy.1", "ledger_account - Copy.2", "ledger_account - Copy.3", "ledger_account - Copy.4", "ledger_account - Copy.5", "ledger_account - Copy.6", "ledger_account - Copy.7"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"ledger_account - Copy.1", Int64.Type}, {"ledger_account - Copy.2", type text}, {"ledger_account - Copy.3", type text}, {"ledger_account - Copy.4", type text}, {"ledger_account - Copy.5", type text}, {"ledger_account - Copy.6", type text}, {"ledger_account - Copy.7", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"ledger_account - Copy.1", "Main_account"}, {"ledger_account - Copy.2", "Region"}, {"ledger_account - Copy.3", "Office"}, {"ledger_account - Copy.4", "Cost_centre"}, {"ledger_account - Copy.5", "Team"}, {"ledger_account - Copy.6", "Product"}, {"ledger_account - Copy.7", "Market"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

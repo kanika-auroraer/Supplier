@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AER_Supplier_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "abf092c4-55f3-4c89-bcc2-fb2a91c39323"
+  }
+}

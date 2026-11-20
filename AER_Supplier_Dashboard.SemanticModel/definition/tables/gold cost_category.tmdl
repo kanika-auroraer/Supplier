@@ -1,0 +1,28 @@
+table 'gold cost_category'
+	lineageTag: 642f6d85-f5d5-400c-920b-f92a1cfcec77
+
+	column description
+		dataType: string
+		lineageTag: e250fdae-b397-4235-8f57-04ad78c217d7
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: string
+		lineageTag: acf5050d-2192-43a4-8f9c-2d5e1498bea6
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold cost_category' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-bdifdrezbv6ujmzwvhjj6zq5fa.datawarehouse.fabric.microsoft.com", "Payroll_Lakehouse"),
+				    gold_cost_category = Source{[Schema="gold",Item="cost_category"]}[Data]
+				in
+				    gold_cost_category
+

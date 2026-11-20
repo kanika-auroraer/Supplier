@@ -1,0 +1,29 @@
+table 'gold product'
+	lineageTag: 4acef385-e309-4aff-b6c0-898d653c7bf3
+
+	column description
+		dataType: string
+		lineageTag: e4e4be75-a4f3-4004-b2c9-ca7ea39ce9ce
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: 291f80f0-e5a5-446a-a093-543c3dd543cd
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold product' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-bdifdrezbv6ujmzwvhjj6zq5fa.datawarehouse.fabric.microsoft.com", "Payroll_Lakehouse"),
+				    gold_product = Source{[Schema="gold",Item="product"]}[Data]
+				in
+				    gold_product
+

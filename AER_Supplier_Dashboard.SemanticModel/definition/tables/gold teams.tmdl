@@ -1,0 +1,28 @@
+table 'gold teams'
+	lineageTag: 4c9bf7e9-10a9-4c5b-b959-537e0c8aa95c
+
+	column description
+		dataType: string
+		lineageTag: 669e179a-dceb-4f13-81e8-6fd6da7922da
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: string
+		lineageTag: 3ceab99d-8ba2-498e-9603-5c14f346be7e
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold teams' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-bdifdrezbv6ujmzwvhjj6zq5fa.datawarehouse.fabric.microsoft.com", "Payroll_Lakehouse"),
+				    gold_teams = Source{[Schema="gold",Item="teams"]}[Data]
+				in
+				    gold_teams
+

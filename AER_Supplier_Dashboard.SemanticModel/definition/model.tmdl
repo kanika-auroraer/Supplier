@@ -1,0 +1,59 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["gold gold_gl_fact_table","gold gold_vendor_fact_table","silver sil_dirpartytab","obt_supplier","gold cost_category","gold cost_centre","gold market","gold office","gold product","gold region","gold teams","gold date_dim_table","silver silver_mainaccount"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'gold gold_gl_fact_table'
+ref table DateTableTemplate_9f4c844f-ac66-4237-8176-84f4f7b7f0f9
+ref table LocalDateTable_7379416d-4fff-4f1f-ab13-5d7a3f37b7fe
+ref table LocalDateTable_cddfd315-2e3c-43ae-bf93-604b63dd0ed9
+ref table LocalDateTable_de58c4c9-b5b1-4f7c-8516-e42452e0dce7
+ref table 'gold gold_vendor_fact_table'
+ref table LocalDateTable_b01c21f2-6be6-4575-b305-e4362684507a
+ref table LocalDateTable_8d03249b-0ca1-4dbe-9791-3640df80accc
+ref table LocalDateTable_08cc25f3-861b-4b52-b279-562fdff64e0c
+ref table 'silver sil_dirpartytab'
+ref table LocalDateTable_cb345e43-647a-4501-9cef-74567d57c1ac
+ref table LocalDateTable_d92d1731-a229-4e40-b5e5-b1578f108098
+ref table obt_supplier
+ref table LocalDateTable_efcb1670-690b-4505-8320-590ab0b30e31
+ref table LocalDateTable_8a4f1589-77fc-4d14-8334-84288358e913
+ref table LocalDateTable_137049c5-9b54-435e-87ef-628a4e871e0c
+ref table LocalDateTable_9cbe5f79-49e2-4eec-a16c-6e341dfce702
+ref table LocalDateTable_d39611ef-89a1-4720-87c8-32d39c5b96a8
+ref table LocalDateTable_7dfc0f27-bb33-463b-9924-2cc86ce45022
+ref table LocalDateTable_e1171b26-bc2b-4ae1-b073-47f4b4449eab
+ref table LocalDateTable_3ad1f18b-3ced-4d69-a2e7-90f16b496381
+ref table LocalDateTable_14a45e38-83e7-47ae-a658-36ca03f3eca1
+ref table LocalDateTable_da3da4bb-defb-416c-936e-5e8fe29900d2
+ref table 'gold cost_category'
+ref table 'gold cost_centre'
+ref table 'gold market'
+ref table 'gold office'
+ref table 'gold product'
+ref table 'gold region'
+ref table 'gold teams'
+ref table 'gold date_dim_table'
+ref table LocalDateTable_fbb4b7ab-262a-4a99-ab12-77c14ddc786c
+ref table LocalDateTable_e6df46c0-462b-4814-a17f-04462c10384a
+ref table LocalDateTable_d3e4920f-a89d-45e3-a360-24fcbc6c25bf
+ref table LocalDateTable_8d2be7de-1b86-4f95-a898-3ae56ddc3331
+ref table LocalDateTable_7e4da2a9-010b-40c0-955e-bb7c4a1722be
+ref table LocalDateTable_8d6fa600-9676-4c00-8367-220a72f68a5c
+ref table LocalDateTable_eb7a4e43-0dd0-434f-9a5e-b284265f8088
+ref table 'silver silver_mainaccount'
+ref table LocalDateTable_6262ec2b-6161-4cba-a05f-36f001f87345
+ref table LocalDateTable_6e65502d-1fcb-44b6-9c5f-8987ebaa0a1e
+
+ref cultureInfo en-US
+

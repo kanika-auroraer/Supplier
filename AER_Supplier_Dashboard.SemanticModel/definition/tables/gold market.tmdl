@@ -1,0 +1,29 @@
+table 'gold market'
+	lineageTag: 0b6846fa-f9bd-47c3-820c-4067215f19e0
+
+	column description
+		dataType: string
+		lineageTag: 1f42d1c3-ad87-41c8-ba95-caf47e71eac5
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: int64
+		formatString: 0
+		lineageTag: ef393b9b-04be-4079-a273-c8fe23239c4c
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold market' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-bdifdrezbv6ujmzwvhjj6zq5fa.datawarehouse.fabric.microsoft.com", "Payroll_Lakehouse"),
+				    gold_market = Source{[Schema="gold",Item="market"]}[Data]
+				in
+				    gold_market
+

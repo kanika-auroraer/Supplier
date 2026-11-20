@@ -1,0 +1,28 @@
+table 'gold office'
+	lineageTag: e62a31a3-899b-4376-821d-5bac30a06e67
+
+	column description
+		dataType: string
+		lineageTag: b5651d06-d2f7-4b41-91dc-5da8f2da66fe
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: string
+		lineageTag: 460f7c3b-d6c4-41c7-a1f3-f9d2455d89af
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold office' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-bdifdrezbv6ujmzwvhjj6zq5fa.datawarehouse.fabric.microsoft.com", "Payroll_Lakehouse"),
+				    gold_office = Source{[Schema="gold",Item="office"]}[Data]
+				in
+				    gold_office
+

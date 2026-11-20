@@ -1,0 +1,36 @@
+table 'gold cost_centre'
+	lineageTag: cf0f921b-40d1-467e-a6ad-cff1635cd589
+
+	column description
+		dataType: string
+		lineageTag: 66ed0ad0-d585-4fba-8aee-ed3eb551534e
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: string
+		lineageTag: 257e4c70-1592-49a9-a49e-e091a3c97727
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 8a4309ff-28d2-4c44-b432-18b1eda2dbe4
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold cost_centre' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-bdifdrezbv6ujmzwvhjj6zq5fa.datawarehouse.fabric.microsoft.com", "Payroll_Lakehouse"),
+				    gold_cost_centre = Source{[Schema="gold",Item="cost_centre"]}[Data]
+				in
+				    gold_cost_centre
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AER_Supplier_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f8fed88b-e159-4312-a677-ff8642fc1444"
+  }
+}

@@ -1,0 +1,159 @@
+relationship bccb66b1-abeb-4163-b7dc-eeb46c2d6939
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold gold_gl_fact_table'.gje_accountingdate
+	toColumn: LocalDateTable_7379416d-4fff-4f1f-ab13-5d7a3f37b7fe.Date
+
+relationship 50db6b11-9678-43e1-9094-e8d249b36ff3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold gold_gl_fact_table'.gjae_created_datetime
+	toColumn: LocalDateTable_cddfd315-2e3c-43ae-bf93-604b63dd0ed9.Date
+
+relationship d749e8f1-8766-463e-ab03-725f03041933
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold gold_gl_fact_table'.gjae_modified_datetime
+	toColumn: LocalDateTable_de58c4c9-b5b1-4f7c-8516-e42452e0dce7.Date
+
+relationship 7a6e5cf5-10b5-480d-b54f-71861e24d179
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold gold_vendor_fact_table'.vijour_documentdate
+	toColumn: LocalDateTable_b01c21f2-6be6-4575-b305-e4362684507a.Date
+
+relationship 557ca184-433f-41c9-bab7-433d0ee6f38f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold gold_vendor_fact_table'.vijour_invoicedate
+	toColumn: LocalDateTable_8d03249b-0ca1-4dbe-9791-3640df80accc.Date
+
+relationship 223aee11-9637-4681-949b-2c834c427f90
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold gold_vendor_fact_table'.vijour_modifieddatetime
+	toColumn: LocalDateTable_08cc25f3-861b-4b52-b279-562fdff64e0c.Date
+
+relationship 77236c6d-89b5-423c-a086-411ae2817f49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold gold_vendor_fact_table'.vitrans_invoicedate
+	toColumn: LocalDateTable_cb345e43-647a-4501-9cef-74567d57c1ac.Date
+
+relationship ff0423c8-ae0e-473a-b070-87cbb5edb0fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold gold_vendor_fact_table'.vitrans_modifieddatetime
+	toColumn: LocalDateTable_d92d1731-a229-4e40-b5e5-b1578f108098.Date
+
+relationship 8858fc5c-434c-a819-60af-ef63d4610592
+	fromColumn: 'gold gold_vendor_fact_table'.vtab_party
+	toColumn: 'silver sil_dirpartytab'.dpt_recid
+
+relationship 45547fb8-09ed-42de-a517-da4acb4155ed
+	joinOnDateBehavior: datePartOnly
+	fromColumn: obt_supplier.vijour_documentdate
+	toColumn: LocalDateTable_efcb1670-690b-4505-8320-590ab0b30e31.Date
+
+relationship 7d9717a8-a653-4e40-9a4f-6cd43a7377f8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: obt_supplier.vijour_invoicedate
+	toColumn: LocalDateTable_8a4f1589-77fc-4d14-8334-84288358e913.Date
+
+relationship b77b9436-d94f-46a6-91a9-1c2fe7f9c372
+	joinOnDateBehavior: datePartOnly
+	fromColumn: obt_supplier.vijour_modifieddatetime
+	toColumn: LocalDateTable_137049c5-9b54-435e-87ef-628a4e871e0c.Date
+
+relationship 7bdbf8ec-fe9f-46e0-875d-137135fa3856
+	joinOnDateBehavior: datePartOnly
+	fromColumn: obt_supplier.vitrans_invoicedate
+	toColumn: LocalDateTable_9cbe5f79-49e2-4eec-a16c-6e341dfce702.Date
+
+relationship 292c81d1-3167-43ff-8c1e-b7826e1b29e8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: obt_supplier.vitrans_modifieddatetime
+	toColumn: LocalDateTable_d39611ef-89a1-4720-87c8-32d39c5b96a8.Date
+
+relationship a8f4cc82-6709-4631-8a6f-438e0c1bf1aa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: obt_supplier.svgje_accountingdate
+	toColumn: LocalDateTable_7dfc0f27-bb33-463b-9924-2cc86ce45022.Date
+
+relationship a566bbd3-ebfc-4a2f-a339-2a58698f1af4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: obt_supplier.gje_accountingdate
+	toColumn: LocalDateTable_e1171b26-bc2b-4ae1-b073-47f4b4449eab.Date
+
+relationship 52ac3ca6-cc6f-41ef-beaa-d5738337280a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: obt_supplier.gjae_created_datetime
+	toColumn: LocalDateTable_3ad1f18b-3ced-4d69-a2e7-90f16b496381.Date
+
+relationship c9277eba-f690-4908-b4df-a8e4154ffede
+	joinOnDateBehavior: datePartOnly
+	fromColumn: obt_supplier.gjae_modified_datetime
+	toColumn: LocalDateTable_14a45e38-83e7-47ae-a658-36ca03f3eca1.Date
+
+relationship b7795fc2-951c-4cd3-944c-13ea14c9fec9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold gold_vendor_fact_table'.svgje_accountingdate
+	toColumn: LocalDateTable_da3da4bb-defb-416c-936e-5e8fe29900d2.Date
+
+relationship db109538-6028-4c0f-8de6-c6e3d3c5fa19
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold date_dim_table'.date
+	toColumn: LocalDateTable_fbb4b7ab-262a-4a99-ab12-77c14ddc786c.Date
+
+relationship 6a468b06-bbeb-4cad-9350-11c7ec07e452
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold date_dim_table'.bom
+	toColumn: LocalDateTable_e6df46c0-462b-4814-a17f-04462c10384a.Date
+
+relationship 20ebf8c7-bae1-425a-afd3-dd9692fe414d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold date_dim_table'.boq
+	toColumn: LocalDateTable_d3e4920f-a89d-45e3-a360-24fcbc6c25bf.Date
+
+relationship f09e6a36-dff5-4ffe-9428-7202f4f15bdb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold date_dim_table'.boy
+	toColumn: LocalDateTable_8d2be7de-1b86-4f95-a898-3ae56ddc3331.Date
+
+relationship 8c0d018d-83f6-43d1-8e29-3771200a3498
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold date_dim_table'.eom
+	toColumn: LocalDateTable_7e4da2a9-010b-40c0-955e-bb7c4a1722be.Date
+
+relationship b355ed8b-efa6-477a-acd4-30333f42e117
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold date_dim_table'.eoq
+	toColumn: LocalDateTable_8d6fa600-9676-4c00-8367-220a72f68a5c.Date
+
+relationship 4ecdf940-245a-4d2e-8d99-2a012c3ebe76
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold date_dim_table'.eoy
+	toColumn: LocalDateTable_eb7a4e43-0dd0-434f-9a5e-b284265f8088.Date
+
+relationship 3b413ab9-d961-4039-a4a2-37fd9c40a5e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'silver silver_mainaccount'.ma_modified_datetime
+	toColumn: LocalDateTable_6262ec2b-6161-4cba-a05f-36f001f87345.Date
+
+relationship eedbfa66-f7bb-439b-ad09-383b447af7f1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'silver silver_mainaccount'.ma_created_datetime
+	toColumn: LocalDateTable_6e65502d-1fcb-44b6-9c5f-8987ebaa0a1e.Date
+
+relationship a4af5b0d-c23d-6b7e-7deb-52b513b859f3
+	fromColumn: 'gold gold_gl_fact_table'.Team
+	toColumn: 'gold teams'.value
+
+relationship b45daef3-e696-6346-97a0-ef3e32ef6e60
+	fromColumn: 'gold gold_gl_fact_table'.Region
+	toColumn: 'gold region'.value
+
+relationship 18945302-9b15-f9f6-0e53-efb4112719a5
+	fromColumn: 'gold gold_gl_fact_table'.Cost_centre
+	toColumn: 'gold cost_centre'.value
+
+relationship 7905674d-bd77-0479-bb52-0489062b20a5
+	fromColumn: 'gold gold_gl_fact_table'.Office
+	toColumn: 'gold office'.value
+
+relationship a1fb1c99-7e83-a50f-92ba-26e59c6a063a
+	fromColumn: 'gold gold_gl_fact_table'.Product
+	toColumn: 'gold product'.value
+

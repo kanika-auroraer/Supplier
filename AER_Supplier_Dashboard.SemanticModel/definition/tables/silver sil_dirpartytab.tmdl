@@ -1,0 +1,31 @@
+table 'silver sil_dirpartytab'
+	lineageTag: c0cc86a2-ace6-4b97-922a-ebbca60dceb1
+
+	column dpt_recid
+		dataType: int64
+		formatString: 0
+		lineageTag: c7893b53-f9aa-4d47-91cd-f62189f7f532
+		summarizeBy: none
+		sourceColumn: dpt_recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 3daf24fe-d320-4f73-85d2-f211b45ac1bc
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'silver sil_dirpartytab' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-k4znyndhhdeevnndpa3kd6x4gu.datawarehouse.fabric.microsoft.com", "fpa"),
+				    silver_sil_dirpartytab = Source{[Schema="silver",Item="sil_dirpartytab"]}[Data]
+				in
+				    silver_sil_dirpartytab
+
+	annotation PBI_ResultType = Table
+

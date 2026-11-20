@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1321.4982796345703,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2272,
+            "y": 18.75
+          },
+          "nodeIndex": "gold gold_gl_fact_table",
+          "nodeLineageTag": "d3c3c1cd-30f7-4dcb-a264-572db275b21d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 2625,
+            "y": 21.75
+          },
+          "nodeIndex": "gold gold_vendor_fact_table",
+          "nodeLineageTag": "ac23c6b1-d410-488f-bec6-89af172c9041",
+          "size": {
+            "height": 309,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 2958,
+            "y": 0
+          },
+          "nodeIndex": "silver sil_dirpartytab",
+          "nodeLineageTag": "c0cc86a2-ace6-4b97-922a-ebbca60dceb1",
+          "size": {
+            "height": 145,
+            "width": 226
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 3505,
+            "y": 12.75
+          },
+          "nodeIndex": "obt_supplier",
+          "nodeLineageTag": "ed201641-eb66-419a-a28e-74f56c7fcab1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 238.875
+          },
+          "nodeIndex": "gold cost_category",
+          "nodeLineageTag": "642f6d85-f5d5-400c-920b-f92a1cfcec77",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1987,
+            "y": 362.875
+          },
+          "nodeIndex": "gold cost_centre",
+          "nodeLineageTag": "cf0f921b-40d1-467e-a6ad-cff1635cd589",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 152.875
+          },
+          "nodeIndex": "gold date_dim_table",
+          "nodeLineageTag": "aee0dc4c-bc90-44b5-ac2b-7f9045c4821d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 238.875
+          },
+          "nodeIndex": "gold market",
+          "nodeLineageTag": "0b6846fa-f9bd-47c3-820c-4067215f19e0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1999,
+            "y": 544.875
+          },
+          "nodeIndex": "gold office",
+          "nodeLineageTag": "e62a31a3-899b-4376-821d-5bac30a06e67",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 2001,
+            "y": 692.875
+          },
+          "nodeIndex": "gold product",
+          "nodeLineageTag": "4acef385-e309-4aff-b6c0-898d653c7bf3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1978,
+            "y": 195.875
+          },
+          "nodeIndex": "gold region",
+          "nodeLineageTag": "13be5ff7-269a-4275-8f43-036a045d2a9b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1981,
+            "y": 1.875
+          },
+          "nodeIndex": "gold teams",
+          "nodeLineageTag": "4c9bf7e9-10a9-4c5b-b959-537e0c8aa95c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 2967,
+            "y": 256.4375
+          },
+          "nodeIndex": "silver silver_mainaccount",
+          "nodeLineageTag": "5b0fb949-f606-4abb-be32-02f29354eb66",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 9
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50.346892102823148,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,90 @@
+table 'silver silver_mainaccount'
+	lineageTag: 5b0fb949-f606-4abb-be32-02f29354eb66
+
+	column ma_id
+		dataType: string
+		lineageTag: 14b76cd8-def4-4c8c-9d55-8fd9cfdef5d0
+		summarizeBy: none
+		sourceColumn: ma_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ma_name
+		dataType: string
+		lineageTag: 22544124-e482-4879-bd4d-f852bfe2047e
+		summarizeBy: none
+		sourceColumn: ma_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column consolmainaccount
+		dataType: string
+		lineageTag: 8b543094-e1f0-491b-9fa7-28be10c6c86f
+		summarizeBy: none
+		sourceColumn: consolmainaccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ma_recid
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a65e475-ebfc-4c4c-98f0-d059190832b9
+		summarizeBy: sum
+		sourceColumn: ma_recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column ma_modified_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e0ec2a1e-a58e-426e-b716-8bb49610f4d3
+		summarizeBy: none
+		sourceColumn: ma_modified_datetime
+
+		variation Variation
+			isDefault
+			relationship: 3b413ab9-d961-4039-a4a2-37fd9c40a5e4
+			defaultHierarchy: LocalDateTable_6262ec2b-6161-4cba-a05f-36f001f87345.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ma_created_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5c6e0ab5-a952-4536-ad33-5a74484a2c64
+		summarizeBy: none
+		sourceColumn: ma_created_datetime
+
+		variation Variation
+			isDefault
+			relationship: eedbfa66-f7bb-439b-ad09-383b447af7f1
+			defaultHierarchy: LocalDateTable_6e65502d-1fcb-44b6-9c5f-8987ebaa0a1e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ma_created_by
+		dataType: string
+		lineageTag: 401930b2-7269-488b-b04b-eee2a161b2cc
+		summarizeBy: none
+		sourceColumn: ma_created_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column ma_IsDelete
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e44b3c45-422d-4919-baee-f24ccc97650c
+		summarizeBy: none
+		sourceColumn: ma_IsDelete
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'silver silver_mainaccount' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-k4znyndhhdeevnndpa3kd6x4gu.datawarehouse.fabric.microsoft.com", "fpa"),
+				    silver_silver_mainaccount = Source{[Schema="silver",Item="silver_mainaccount"]}[Data]
+				in
+				    silver_silver_mainaccount
+

@@ -1,0 +1,184 @@
+table 'gold date_dim_table'
+	lineageTag: aee0dc4c-bc90-44b5-ac2b-7f9045c4821d
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fa0dd83c-1e19-49e0-95a9-3e5cc2e06565
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: db109538-6028-4c0f-8de6-c6e3d3c5fa19
+			defaultHierarchy: LocalDateTable_fbb4b7ab-262a-4a99-ab12-77c14ddc786c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: f75249c3-5e8c-4383-b0e6-c55d1f1e60c4
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: f60641db-c88a-4d6f-b276-cc57cc4a2ba0
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 41ca6000-9663-4980-96f9-c0222ca18dee
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: b1bfbf9e-d7f3-4d39-91f0-4a2bca7f32e9
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c471713-7994-4f76-a794-f23147b46ece
+		summarizeBy: sum
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: d5ff1314-30ba-493b-b17f-ea8aa60da9b8
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e4556cb-b67c-4b7f-8a94-5717468c26b9
+		summarizeBy: sum
+		sourceColumn: day_of_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column bom
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 61d68a79-3636-40d9-9a76-3b9612a0be67
+		summarizeBy: none
+		sourceColumn: bom
+
+		variation Variation
+			isDefault
+			relationship: 6a468b06-bbeb-4cad-9350-11c7ec07e452
+			defaultHierarchy: LocalDateTable_e6df46c0-462b-4814-a17f-04462c10384a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column boq
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 956645f8-b4d9-4e7b-83c9-e8eb1bac3ae6
+		summarizeBy: none
+		sourceColumn: boq
+
+		variation Variation
+			isDefault
+			relationship: 20ebf8c7-bae1-425a-afd3-dd9692fe414d
+			defaultHierarchy: LocalDateTable_d3e4920f-a89d-45e3-a360-24fcbc6c25bf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column boy
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4d2fb77a-0891-4d1b-ac7b-59bbc97b622b
+		summarizeBy: none
+		sourceColumn: boy
+
+		variation Variation
+			isDefault
+			relationship: f09e6a36-dff5-4ffe-9428-7202f4f15bdb
+			defaultHierarchy: LocalDateTable_8d2be7de-1b86-4f95-a898-3ae56ddc3331.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column eom
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a27af91b-b9ef-4df7-9c78-0404b9f42e14
+		summarizeBy: none
+		sourceColumn: eom
+
+		variation Variation
+			isDefault
+			relationship: 8c0d018d-83f6-43d1-8e29-3771200a3498
+			defaultHierarchy: LocalDateTable_7e4da2a9-010b-40c0-955e-bb7c4a1722be.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column eoq
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7e72f2b6-512b-45fa-9bbe-5862323f6a15
+		summarizeBy: none
+		sourceColumn: eoq
+
+		variation Variation
+			isDefault
+			relationship: b355ed8b-efa6-477a-acd4-30333f42e117
+			defaultHierarchy: LocalDateTable_8d6fa600-9676-4c00-8367-220a72f68a5c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column eoy
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 30ec1d60-aa76-49fe-8724-18ae9af2ccc6
+		summarizeBy: none
+		sourceColumn: eoy
+
+		variation Variation
+			isDefault
+			relationship: 4ecdf940-245a-4d2e-8d99-2a012c3ebe76
+			defaultHierarchy: LocalDateTable_eb7a4e43-0dd0-434f-9a5e-b284265f8088.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'gold date_dim_table' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-bdifdrezbv6ujmzwvhjj6zq5fa.datawarehouse.fabric.microsoft.com", "Payroll_Lakehouse"),
+				    gold_date_dim_table = Source{[Schema="gold",Item="date_dim_table"]}[Data]
+				in
+				    gold_date_dim_table
+

@@ -1,0 +1,28 @@
+table 'gold region'
+	lineageTag: 13be5ff7-269a-4275-8f43-036a045d2a9b
+
+	column description
+		dataType: string
+		lineageTag: 71ffd7dd-cebf-4593-aa23-4d92a6520e22
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: string
+		lineageTag: 8c0bfd5c-821d-47d6-a2fc-bc1f0294750c
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold region' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-bdifdrezbv6ujmzwvhjj6zq5fa.datawarehouse.fabric.microsoft.com", "Payroll_Lakehouse"),
+				    gold_region = Source{[Schema="gold",Item="region"]}[Data]
+				in
+				    gold_region
+

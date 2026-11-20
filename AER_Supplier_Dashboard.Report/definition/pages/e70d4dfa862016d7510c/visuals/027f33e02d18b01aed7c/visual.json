@@ -1,0 +1,428 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "027f33e02d18b01aed7c",
+  "position": {
+    "x": 78.5219730941704,
+    "y": 351.28251121076232,
+    "z": 1000,
+    "height": 541.38834080717493,
+    "width": 1764.6780269058297,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obt_supplier"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "obt_supplier.name",
+              "nativeQueryRef": "Supplier",
+              "displayName": "Supplier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obt_supplier"
+                    }
+                  },
+                  "Property": "vijour_invoicedate"
+                }
+              },
+              "queryRef": "obt_supplier.vijour_invoicedate",
+              "nativeQueryRef": "Invoice Date",
+              "displayName": "Invoice Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obt_supplier"
+                    }
+                  },
+                  "Property": "vitrans_internalinvoiceid"
+                }
+              },
+              "queryRef": "obt_supplier.vitrans_internalinvoiceid",
+              "nativeQueryRef": "Int_InvoiceID",
+              "displayName": "Int_InvoiceID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obt_supplier"
+                    }
+                  },
+                  "Property": "vijour_description"
+                }
+              },
+              "queryRef": "obt_supplier.vijour_description",
+              "nativeQueryRef": "Description",
+              "displayName": "Description"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "obt_supplier"
+                        }
+                      },
+                      "Property": "vitrans_lineamount"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(obt_supplier.vitrans_lineamount)",
+              "nativeQueryRef": "Line Amount",
+              "displayName": "Line Amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obt_supplier"
+                    }
+                  },
+                  "Property": "vijour_currencycode"
+                }
+              },
+              "queryRef": "obt_supplier.vijour_currencycode",
+              "nativeQueryRef": "Currency",
+              "displayName": "Currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "obt_supplier"
+                    }
+                  },
+                  "Property": "ledger_account"
+                }
+              },
+              "queryRef": "obt_supplier.ledger_account",
+              "nativeQueryRef": "ledger_account"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "obt_supplier"
+                  }
+                },
+                "Property": "vijour_invoicedate"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "336.29920170289415D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "obt_supplier.vijour_description"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "134.7061632931281D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(obt_supplier.vitrans_lineamount)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91.44681077879058D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "obt_supplier.vijour_currencycode"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "452.4298602528325D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "obt_supplier.ledger_account"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "206.72036485655985D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "obt_supplier.name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "139.19950553570015D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "obt_supplier.vitrans_internalinvoiceid"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "153.96974371702152D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "obt_supplier.vijour_invoicedate"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "df16250eac74ee64b414",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "obt_supplier"
+              }
+            },
+            "Property": "name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "861c1a31d7630c0cab2d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "obt_supplier"
+              }
+            },
+            "Property": "vijour_invoicedate"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dcf36d2a01224b218c50",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "obt_supplier"
+              }
+            },
+            "Property": "vijour_description"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8da201d7061c058000e0",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "obt_supplier"
+                  }
+                },
+                "Property": "vitrans_lineamount"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b99f41b5a7588739317d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "obt_supplier"
+              }
+            },
+            "Property": "vijour_currencycode"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "39b8a69e3a703e2a568c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "obt_supplier"
+              }
+            },
+            "Property": "ledger_account"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "o",
+              "Entity": "obt_supplier",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "And": {
+                  "Left": {
+                    "Not": {
+                      "Expression": {
+                        "Contains": {
+                          "Left": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "o"
+                                }
+                              },
+                              "Property": "ledger_account"
+                            }
+                          },
+                          "Right": {
+                            "Literal": {
+                              "Value": "'160400'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "Right": {
+                    "Not": {
+                      "Expression": {
+                        "Contains": {
+                          "Left": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "o"
+                                }
+                              },
+                              "Property": "ledger_account"
+                            }
+                          },
+                          "Right": {
+                            "Literal": {
+                              "Value": "'300100'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "83614f5fe3480561b104",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "obt_supplier"
+              }
+            },
+            "Property": "vitrans_internalinvoiceid"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

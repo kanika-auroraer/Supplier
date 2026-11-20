@@ -1,0 +1,451 @@
+table 'gold gold_vendor_fact_table'
+	lineageTag: ac23c6b1-d410-488f-bec6-89af172c9041
+
+	column vtab_recid
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b8d327e-c63a-4ef5-85c7-b5db0b652c06
+		summarizeBy: sum
+		sourceColumn: vtab_recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vtab_accountnum
+		dataType: string
+		lineageTag: ab589c7a-92b8-49e6-80f1-0526d131b9dd
+		summarizeBy: none
+		sourceColumn: vtab_accountnum
+
+		annotation SummarizationSetBy = Automatic
+
+	column vtab_party
+		dataType: int64
+		formatString: 0
+		lineageTag: c769cc21-9c3a-4062-8872-8c453399ac47
+		summarizeBy: none
+		sourceColumn: vtab_party
+
+		annotation SummarizationSetBy = Automatic
+
+	column vtab_vendgroup
+		dataType: string
+		lineageTag: e9819a21-0e12-4d95-819d-86c725bf128f
+		summarizeBy: none
+		sourceColumn: vtab_vendgroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column vtab_dataareaid
+		dataType: string
+		lineageTag: f029bfe4-9c22-42ad-a8d7-6ebe3d9dd1c8
+		summarizeBy: none
+		sourceColumn: vtab_dataareaid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vtab_currency
+		dataType: string
+		lineageTag: 19ea1867-e220-4cdf-a1c6-452748790252
+		summarizeBy: none
+		sourceColumn: vtab_currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_recid
+		dataType: int64
+		formatString: 0
+		lineageTag: 27dfc7a5-e2ec-4f35-a766-ee40831e513b
+		summarizeBy: sum
+		sourceColumn: vijour_recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_orderaccount
+		dataType: string
+		lineageTag: 830c9e40-115f-499c-b8fe-54730ea7fea4
+		summarizeBy: none
+		sourceColumn: vijour_orderaccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_currencycode
+		dataType: string
+		lineageTag: ab98c856-693c-483f-b8ef-f13191916996
+		summarizeBy: none
+		sourceColumn: vijour_currencycode
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_description
+		dataType: string
+		lineageTag: c8eda1c7-983d-456b-b7a3-70d161fd0409
+		summarizeBy: none
+		sourceColumn: vijour_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_documentdate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 35fcd8b5-22e9-4f89-89a1-54900e3ca23d
+		summarizeBy: none
+		sourceColumn: vijour_documentdate
+
+		variation Variation
+			isDefault
+			relationship: 7a6e5cf5-10b5-480d-b54f-71861e24d179
+			defaultHierarchy: LocalDateTable_b01c21f2-6be6-4575-b305-e4362684507a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vijour_invoiceaccount
+		dataType: string
+		lineageTag: bef3e2fd-253e-4957-a532-6bc3db8e6cd9
+		summarizeBy: none
+		sourceColumn: vijour_invoiceaccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_invoiceamount
+		dataType: double
+		lineageTag: 00d92f1e-f586-439f-839d-b39431a0a97e
+		summarizeBy: sum
+		sourceColumn: vijour_invoiceamount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vijour_invoiceamountmst
+		dataType: double
+		lineageTag: a1e4d129-1bf9-40b2-b835-17e89cbe46bb
+		summarizeBy: sum
+		sourceColumn: vijour_invoiceamountmst
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vijour_invoicedate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b470b645-009c-48f7-8a93-05951cf28433
+		summarizeBy: none
+		sourceColumn: vijour_invoicedate
+
+		variation Variation
+			isDefault
+			relationship: 557ca184-433f-41c9-bab7-433d0ee6f38f
+			defaultHierarchy: LocalDateTable_8d03249b-0ca1-4dbe-9791-3640df80accc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vijour_invoiceid
+		dataType: string
+		lineageTag: fd8e6146-a8fc-4b36-b77f-c540c14d6e31
+		summarizeBy: none
+		sourceColumn: vijour_invoiceid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_ledgervoucher
+		dataType: string
+		lineageTag: 29935758-a817-4fd9-9d20-565204894d50
+		summarizeBy: none
+		sourceColumn: vijour_ledgervoucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_salesbalance
+		dataType: double
+		lineageTag: a893f060-a49d-4ec2-9c08-72ca21b80d2a
+		summarizeBy: sum
+		sourceColumn: vijour_salesbalance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vijour_taxgroup
+		dataType: string
+		lineageTag: a0641fb4-432f-4c0c-981b-08ffa5c942f4
+		summarizeBy: none
+		sourceColumn: vijour_taxgroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_modifieddatetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 63328da2-acbc-41a7-b912-437435ea1332
+		summarizeBy: none
+		sourceColumn: vijour_modifieddatetime
+
+		variation Variation
+			isDefault
+			relationship: 223aee11-9637-4681-949b-2c834c427f90
+			defaultHierarchy: LocalDateTable_08cc25f3-861b-4b52-b279-562fdff64e0c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_partitionid
+		dataType: int64
+		formatString: 0
+		lineageTag: 55fa1a75-d49c-4fc6-a321-9f5c16d576a5
+		summarizeBy: sum
+		sourceColumn: vijour_partitionid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_isdelete
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 901d7ba4-4531-4966-9372-e8f6a0d61818
+		summarizeBy: none
+		sourceColumn: vijour_isdelete
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_recid
+		dataType: int64
+		formatString: 0
+		lineageTag: ffb0c523-89f4-481d-a44a-814bbede1d3b
+		summarizeBy: sum
+		sourceColumn: vitrans_recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_origpurchid
+		dataType: string
+		lineageTag: b90d4c1a-918f-41c0-ac69-d9fbc678aa84
+		summarizeBy: none
+		sourceColumn: vitrans_origpurchid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_purchprice
+		dataType: double
+		lineageTag: 1d9a8b63-55e4-435a-a7b3-131e90574d03
+		summarizeBy: sum
+		sourceColumn: vitrans_purchprice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vitrans_purchunit
+		dataType: string
+		lineageTag: 4f22e566-3414-4229-ba95-45b22181281e
+		summarizeBy: none
+		sourceColumn: vitrans_purchunit
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_qty
+		dataType: double
+		lineageTag: 038129d9-2d4b-4c81-9352-e6fd64417a51
+		summarizeBy: sum
+		sourceColumn: vitrans_qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vitrans_taxamount
+		dataType: double
+		lineageTag: fa259710-6815-4759-b430-d6bae8b2a962
+		summarizeBy: sum
+		sourceColumn: vitrans_taxamount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vitrans_taxgroup
+		dataType: string
+		lineageTag: 318325ae-a79b-4fcc-9b94-a8b19a9c9d18
+		summarizeBy: none
+		sourceColumn: vitrans_taxgroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_currencycode
+		dataType: string
+		lineageTag: 4e0d6e1e-b975-436c-ae12-c88e59273267
+		summarizeBy: none
+		sourceColumn: vitrans_currencycode
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_internalinvoiceid
+		dataType: string
+		lineageTag: 59287659-95a9-4489-878d-63198e4b0510
+		summarizeBy: none
+		sourceColumn: vitrans_internalinvoiceid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_invoicedate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1ee976ef-a582-4395-88d3-b640224c9490
+		summarizeBy: none
+		sourceColumn: vitrans_invoicedate
+
+		variation Variation
+			isDefault
+			relationship: 77236c6d-89b5-423c-a086-411ae2817f49
+			defaultHierarchy: LocalDateTable_cb345e43-647a-4501-9cef-74567d57c1ac.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vitrans_invoiceid
+		dataType: string
+		lineageTag: 98e06e57-43ac-44ce-abb4-af87c4182be6
+		summarizeBy: none
+		sourceColumn: vitrans_invoiceid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_lineamount
+		dataType: double
+		lineageTag: a7125fbe-5450-49f0-9097-c77336a400e3
+		summarizeBy: sum
+		sourceColumn: vitrans_lineamount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vitrans_lineamountmst
+		dataType: double
+		lineageTag: 40c02d50-d8eb-4725-9cec-94f985f2cd3d
+		summarizeBy: sum
+		sourceColumn: vitrans_lineamountmst
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vitrans_name
+		dataType: string
+		lineageTag: 39fa99d6-f9c8-4574-bdfe-9c2e3944a47b
+		summarizeBy: none
+		sourceColumn: vitrans_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_modifieddatetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 03101789-a57f-4020-af5b-9d3f63d684ec
+		summarizeBy: none
+		sourceColumn: vitrans_modifieddatetime
+
+		variation Variation
+			isDefault
+			relationship: ff0423c8-ae0e-473a-b070-87cbb5edb0fc
+			defaultHierarchy: LocalDateTable_d92d1731-a229-4e40-b5e5-b1578f108098.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_dataareaid
+		dataType: string
+		lineageTag: 1738fa36-0c01-4852-88b3-c96230f3f93a
+		summarizeBy: none
+		sourceColumn: vitrans_dataareaid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_partitionid
+		dataType: int64
+		formatString: 0
+		lineageTag: 26678692-c2ef-4ffb-b832-460aca6f551b
+		summarizeBy: sum
+		sourceColumn: vitrans_partitionid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vitrans_isdelete
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 343e1e8b-9a3c-441e-b583-486ca55571f5
+		summarizeBy: none
+		sourceColumn: vitrans_isdelete
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_internalinvoiceid
+		dataType: string
+		lineageTag: b1f302ba-bd90-454d-ba70-a89c03d720c7
+		summarizeBy: none
+		sourceColumn: vijour_internalinvoiceid
+
+		annotation SummarizationSetBy = Automatic
+
+	column vijour_dataareaid
+		dataType: string
+		lineageTag: bc7dc9a9-9b9c-4418-958f-2534143b08ab
+		summarizeBy: none
+		sourceColumn: vijour_dataareaid
+
+		annotation SummarizationSetBy = Automatic
+
+	column svgje_voucher
+		dataType: string
+		lineageTag: 03b6f845-a517-40cc-be72-569e35b2fea2
+		summarizeBy: none
+		sourceColumn: svgje_voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column svgje_company
+		dataType: string
+		lineageTag: 72d76ab5-00df-476f-8788-13f2462ed380
+		summarizeBy: none
+		sourceColumn: svgje_company
+
+		annotation SummarizationSetBy = Automatic
+
+	column svgje_accountingdate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 56018879-1d1e-4641-a09a-3e495b5689fe
+		summarizeBy: none
+		sourceColumn: svgje_accountingdate
+
+		variation Variation
+			isDefault
+			relationship: b7795fc2-951c-4cd3-944c-13ea14c9fec9
+			defaultHierarchy: LocalDateTable_da3da4bb-defb-416c-936e-5e8fe29900d2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column svgje_generaljournalentry
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d6b70da-54f9-42b3-84db-5e76eecdeaaa
+		summarizeBy: sum
+		sourceColumn: svgje_generaljournalentry
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold gold_vendor_fact_table' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("pv6dzlli723u5jswg27zhty5be-k4znyndhhdeevnndpa3kd6x4gu.datawarehouse.fabric.microsoft.com", "fpa"),
+				    gold_gold_vendor_fact_table = Source{[Schema="gold",Item="gold_vendor_fact_table"]}[Data]
+				in
+				    gold_gold_vendor_fact_table
+
+	annotation PBI_ResultType = Table
+
