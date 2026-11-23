@@ -1,0 +1,62 @@
+/// One row per supplier account with name, group, company, first/last invoice date and activity status (relative to the latest invoice date in the data).
+table Supplier
+	lineageTag: 5308350b-6e4c-4a1f-9acf-8c7ad4b9ccec
+
+	column 'Account Number'
+		lineageTag: ac17ea80-ab54-4671-9ed5-4ae6635af083
+		isNameInferred
+		sourceColumn: [Account Number]
+
+	column 'Supplier Name'
+		lineageTag: 582ea04d-917c-4016-8755-03b5b3b67dd8
+		isNameInferred
+		sourceColumn: [Supplier Name]
+
+	column 'Supplier Label'
+		lineageTag: 78cd59dc-3744-493c-9304-f22966419b62
+		isNameInferred
+		sourceColumn: [Supplier Label]
+
+	column 'Supplier Group'
+		lineageTag: bac214d0-5107-4c84-b9d6-11421bce29ec
+		isNameInferred
+		sourceColumn: [Supplier Group]
+
+	column Company
+		lineageTag: 7e6d6e78-c5c1-4d27-94f5-0040266a3932
+		isNameInferred
+		sourceColumn: [Company]
+
+	column 'First Invoice Date'
+		lineageTag: e962e0e2-5ea3-446d-952d-7b90f6bdeea6
+		isNameInferred
+		sourceColumn: [First Invoice Date]
+
+	column 'Last Invoice Date'
+		lineageTag: 1b5d1a88-c73f-496e-a5e2-f179b5a05267
+		isNameInferred
+		sourceColumn: [Last Invoice Date]
+
+	column 'Days Since Last Invoice'
+		lineageTag: 1c548c27-1ccd-4963-8e08-5038b6053382
+		isNameInferred
+		sourceColumn: [Days Since Last Invoice]
+
+	column 'Supplier Status'
+		lineageTag: b8d2ce1a-2195-4750-9cd5-34bf2187bc49
+		isNameInferred
+		sourceColumn: [Supplier Status]
+
+	column 'First Invoice Year'
+		lineageTag: 78278240-c3e8-4841-bd29-04b7b366fbf9
+		isNameInferred
+		sourceColumn: [First Invoice Year]
+
+	partition Supplier = calculated
+		mode: import
+		source =
+				VAR asof = CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoicedate]), ALL('gold gold_vendor_fact_table'))
+				VAR base = ADDCOLUMNS(VALUES('gold gold_vendor_fact_table'[vtab_accountnum]), "@party", CALCULATE(MAX('gold gold_vendor_fact_table'[vtab_party])), "@grp", CALCULATE(MIN('gold gold_vendor_fact_table'[vtab_vendgroup])), "@co", CALCULATE(MIN('gold gold_vendor_fact_table'[vtab_dataareaid])), "@first", CALCULATE(MIN('gold gold_vendor_fact_table'[vijour_invoicedate])), "@last", CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoicedate])))
+				VAR withName = ADDCOLUMNS(base, "@name", COALESCE(LOOKUPVALUE('silver sil_dirpartytab'[name], 'silver sil_dirpartytab'[dpt_recid], [@party]), [vtab_accountnum]))
+				RETURN SELECTCOLUMNS(withName, "Account Number", [vtab_accountnum], "Supplier Name", [@name], "Supplier Label", [@name] & " (" & [vtab_accountnum] & ")", "Supplier Group", [@grp], "Company", [@co], "First Invoice Date", [@first], "Last Invoice Date", [@last], "Days Since Last Invoice", DATEDIFF([@last], asof, DAY), "Supplier Status", SWITCH(TRUE(), DATEDIFF([@last], asof, DAY) <= 183, "Active", DATEDIFF([@last], asof, DAY) <= 365, "Dormant", "Inactive"), "First Invoice Year", YEAR([@first]))
+

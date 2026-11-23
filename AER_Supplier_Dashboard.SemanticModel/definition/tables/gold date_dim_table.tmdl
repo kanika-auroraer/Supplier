@@ -173,6 +173,24 @@ table 'gold date_dim_table'
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Financial year = calendar year (assumption).
+	column 'Financial Year' = "FY" & 'gold date_dim_table'[year]
+		dataType: string
+		lineageTag: eccb9c86-fd95-462c-9861-cc3ced563aae
+		summarizeBy: none
+
+	column 'Month Short' = FORMAT('gold date_dim_table'[date], "MMM")
+		dataType: string
+		lineageTag: c12e0a10-105c-4235-af13-71fb0d81f612
+		summarizeBy: none
+		sortByColumn: month
+
+	column 'Year Month' = FORMAT('gold date_dim_table'[date], "yyyy-MM")
+		dataType: string
+		lineageTag: 38b4b531-aa51-49ab-bf8f-1ace8b80f279
+		summarizeBy: none
+		sortByColumn: bom
+
 	partition 'gold date_dim_table' = m
 		mode: import
 		source =

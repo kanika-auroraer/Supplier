@@ -1,0 +1,13 @@
+/// Dynamic Top N selector
+table 'Top N'
+	lineageTag: 5d324c6a-9360-49d7-8f6e-2852d082c79e
+
+	column 'Top N'
+		lineageTag: 206ab1cd-16b5-4b7b-ae03-84c2a1687a2c
+		isNameInferred
+		sourceColumn: [Top N]
+
+	partition 'Top N' = calculated
+		mode: import
+		source = SELECTCOLUMNS({5, 10, 20, 50}, "Top N", [Value])
+

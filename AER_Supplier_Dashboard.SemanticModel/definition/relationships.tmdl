@@ -157,3 +157,11 @@ relationship a1fb1c99-7e83-a50f-92ba-26e59c6a063a
 	fromColumn: 'gold gold_gl_fact_table'.Product
 	toColumn: 'gold product'.value
 
+relationship 'gold gold_vendor_fact_table_vtab_accountnum_Supplier_Account Number'
+	fromColumn: 'gold gold_vendor_fact_table'.vtab_accountnum
+	toColumn: Supplier.'Account Number'
+
+relationship 'gold gold_vendor_fact_table_vijour_invoicedate_gold date_dim_table_date'
+	fromColumn: 'gold gold_vendor_fact_table'.vijour_invoicedate
+	toColumn: 'gold date_dim_table'.date
+

@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_QueryOrder = ["gold gold_gl_fact_table","gold gold_vendor_fact_table","silver sil_dirpartytab","obt_supplier","gold cost_category","gold cost_centre","gold market","gold office","gold product","gold region","gold teams","gold date_dim_table","silver silver_mainaccount"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 ref table 'gold gold_gl_fact_table'
 ref table DateTableTemplate_9f4c844f-ac66-4237-8176-84f4f7b7f0f9
@@ -54,6 +54,11 @@ ref table LocalDateTable_eb7a4e43-0dd0-434f-9a5e-b284265f8088
 ref table 'silver silver_mainaccount'
 ref table LocalDateTable_6262ec2b-6161-4cba-a05f-36f001f87345
 ref table LocalDateTable_6e65502d-1fcb-44b6-9c5f-8987ebaa0a1e
+ref table 'Voucher GL Map'
+ref table Supplier
+ref table 'Top N'
+ref table '_Supplier Measures'
+ref table 'Supplier Group Mix Axis'
 
 ref cultureInfo en-US
 
