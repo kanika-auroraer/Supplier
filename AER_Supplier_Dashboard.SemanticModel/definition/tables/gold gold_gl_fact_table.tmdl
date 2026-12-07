@@ -5,7 +5,7 @@ table 'gold gold_gl_fact_table'
 		dataType: int64
 		formatString: 0
 		lineageTag: c571af41-d15d-4838-9a76-495cf5130659
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: gje_recid
 
 		annotation SummarizationSetBy = Automatic
@@ -181,7 +181,7 @@ table 'gold gold_gl_fact_table'
 		dataType: int64
 		formatString: 0
 		lineageTag: ce6dfdcf-a6d5-4a7b-b456-df288ba11e98
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Main_account
 
 		annotation SummarizationSetBy = Automatic

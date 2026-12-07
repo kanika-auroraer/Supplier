@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 2542.3614974800507,
+        "x": 1961.0610938443956,
         "y": 0
       },
       "nodes": [
@@ -19,7 +19,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 10
+          "zIndex": 14
         },
         {
           "location": {
@@ -32,7 +32,7 @@
             "height": 309,
             "width": 234
           },
-          "zIndex": 12
+          "zIndex": 16
         },
         {
           "location": {
@@ -45,7 +45,7 @@
             "height": 145,
             "width": 226
           },
-          "zIndex": 11
+          "zIndex": 15
         },
         {
           "location": {
@@ -58,12 +58,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 1
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 0,
-            "y": 238.875
+            "x": 1569.1137367259687,
+            "y": 558.65640710491266
           },
           "nodeIndex": "gold cost_category",
           "nodeLineageTag": "642f6d85-f5d5-400c-920b-f92a1cfcec77",
@@ -71,7 +71,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 2
+          "zIndex": 6
         },
         {
           "location": {
@@ -84,12 +84,12 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 13
+          "zIndex": 17
         },
         {
           "location": {
-            "x": 568,
-            "y": 152.875
+            "x": 2444.9778243114438,
+            "y": 669.29217917563528
           },
           "nodeIndex": "gold date_dim_table",
           "nodeLineageTag": "aee0dc4c-bc90-44b5-ac2b-7f9045c4821d",
@@ -97,12 +97,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 3
+          "zIndex": 7
         },
         {
           "location": {
-            "x": 852,
-            "y": 238.875
+            "x": 1541.2183122074825,
+            "y": 852.61695525104346
           },
           "nodeIndex": "gold market",
           "nodeLineageTag": "0b6846fa-f9bd-47c3-820c-4067215f19e0",
@@ -110,7 +110,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 4
+          "zIndex": 8
         },
         {
           "location": {
@@ -123,7 +123,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 5
+          "zIndex": 9
         },
         {
           "location": {
@@ -136,7 +136,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 6
+          "zIndex": 10
         },
         {
           "location": {
@@ -149,7 +149,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 7
+          "zIndex": 11
         },
         {
           "location": {
@@ -162,12 +162,12 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 8
+          "zIndex": 12
         },
         {
           "location": {
-            "x": 2967,
-            "y": 256.4375
+            "x": 2808.1024064074968,
+            "y": 490.81145054894216
           },
           "nodeIndex": "silver silver_mainaccount",
           "nodeLineageTag": "5b0fb949-f606-4abb-be32-02f29354eb66",
@@ -175,12 +175,12 @@
             "height": 272,
             "width": 234
           },
-          "zIndex": 9
+          "zIndex": 13
         },
         {
           "location": {
-            "x": 3789,
-            "y": 346.4375
+            "x": 3739.3445020023428,
+            "y": 696.012205903507
           },
           "nodeIndex": "Voucher GL Map",
           "nodeLineageTag": "c38b4201-f1fc-42f3-ae79-f1bb46a199c9",
@@ -188,37 +188,59 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
         },
         {
-          "location": {},
+          "location": {
+            "x": 3381.7954678726114,
+            "y": 617.95708558313208
+          },
           "nodeIndex": "_Supplier Measures",
           "nodeLineageTag": "83b14977-307a-4928-963f-e6be7ea07909",
           "size": {
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 2
         },
         {
-          "location": {},
+          "location": {
+            "x": 3171.2267078159448,
+            "y": 270.36859959953142
+          },
           "nodeIndex": "Supplier",
           "nodeLineageTag": "5308350b-6e4c-4a1f-9acf-8c7ad4b9ccec",
           "size": {
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 18
         },
         {
-          "location": {},
+          "location": {
+            "x": 3641.9313802871361,
+            "y": 377.96897727681386
+          },
           "nodeIndex": "Top N",
           "nodeLineageTag": "5d324c6a-9360-49d7-8f6e-2852d082c79e",
           "size": {
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 4925,
+            "y": 310.4375
+          },
+          "nodeIndex": "Supplier Group Mix Axis",
+          "nodeLineageTag": "55516354-5b8b-40a1-9d2b-b2040a4dfbdb",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
         }
       ],
       "name": "All tables",

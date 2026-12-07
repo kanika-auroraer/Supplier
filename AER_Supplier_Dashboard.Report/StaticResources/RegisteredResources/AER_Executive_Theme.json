@@ -1,0 +1,46 @@
+{
+  "name": "AER_Executive_Theme.json",
+  "dataColors": [
+    "#1F2933",
+    "#FFC20E",
+    "#4A5560",
+    "#E8710A",
+    "#1E9E6A",
+    "#FFE08A",
+    "#8B96A1",
+    "#C0392B",
+    "#7A5C00",
+    "#C9CED3"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2933",
+  "tableAccent": "#FFC20E",
+  "good": "#1E9E6A",
+  "neutral": "#E8710A",
+  "bad": "#C0392B",
+  "maximum": "#FFC20E",
+  "center": "#FFE08A",
+  "minimum": "#1F2933",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#5B6B7B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 22,
+      "color": "#1F2933"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1F2933"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1F2933"
+    }
+  }
+}

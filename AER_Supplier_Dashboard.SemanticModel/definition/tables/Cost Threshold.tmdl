@@ -1,0 +1,17 @@
+/// Selector for the supplier metric table threshold (default 1,000,000 when nothing is selected).
+table 'Cost Threshold'
+	lineageTag: ebac4e8b-4700-4467-8c23-f4cbcbd6844f
+
+	column 'Cost Threshold'
+		formatString: #,##0
+		lineageTag: 398a7c4b-cbc6-4179-9e5f-7e8a2eeb5044
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cost Threshold]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Cost Threshold' = calculated
+		mode: import
+		source = SELECTCOLUMNS({0, 1000, 10000, 50000, 100000, 250000, 500000, 1000000, 2500000, 5000000}, "Cost Threshold", [Value])
+

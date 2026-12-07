@@ -1,12 +1,17 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
-    "ps_exec_summary",
-    "ps_spend_analysis",
-    "ps_performance_risk",
-    "ps_invoice_po",
-    "ps_supplier_detail",
+    "ex_summary",
+    "ex_suppliers",
+    "ex_financial",
+    "ex_org",
+    "ex_risk",
+    "ex_cost_overview",
+    "ex_transactions",
+    "sd_dashboard",
+    "sd_recon",
+    "ex_supplier_detail",
     "e70d4dfa862016d7510c"
   ],
-  "activePageName": "ps_spend_analysis"
+  "activePageName": "sd_dashboard"
 }

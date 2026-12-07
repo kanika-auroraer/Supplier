@@ -59,6 +59,7 @@ ref table Supplier
 ref table 'Top N'
 ref table '_Supplier Measures'
 ref table 'Supplier Group Mix Axis'
+ref table 'Cost Threshold'
 
 ref cultureInfo en-US
 

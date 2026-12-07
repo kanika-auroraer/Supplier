@@ -4,53 +4,83 @@ table Supplier
 
 	column 'Account Number'
 		lineageTag: ac17ea80-ab54-4671-9ed5-4ae6635af083
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Account Number]
 
+		annotation SummarizationSetBy = Automatic
+
 	column 'Supplier Name'
 		lineageTag: 582ea04d-917c-4016-8755-03b5b3b67dd8
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Supplier Name]
 
+		annotation SummarizationSetBy = Automatic
+
 	column 'Supplier Label'
 		lineageTag: 78cd59dc-3744-493c-9304-f22966419b62
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Supplier Label]
 
+		annotation SummarizationSetBy = Automatic
+
 	column 'Supplier Group'
 		lineageTag: bac214d0-5107-4c84-b9d6-11421bce29ec
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Supplier Group]
 
+		annotation SummarizationSetBy = Automatic
+
 	column Company
 		lineageTag: 7e6d6e78-c5c1-4d27-94f5-0040266a3932
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Company]
 
+		annotation SummarizationSetBy = Automatic
+
 	column 'First Invoice Date'
 		lineageTag: e962e0e2-5ea3-446d-952d-7b90f6bdeea6
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [First Invoice Date]
 
+		annotation SummarizationSetBy = Automatic
+
 	column 'Last Invoice Date'
 		lineageTag: 1b5d1a88-c73f-496e-a5e2-f179b5a05267
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Last Invoice Date]
 
+		annotation SummarizationSetBy = Automatic
+
 	column 'Days Since Last Invoice'
 		lineageTag: 1c548c27-1ccd-4963-8e08-5038b6053382
+		summarizeBy: sum
 		isNameInferred
 		sourceColumn: [Days Since Last Invoice]
 
+		annotation SummarizationSetBy = Automatic
+
 	column 'Supplier Status'
 		lineageTag: b8d2ce1a-2195-4750-9cd5-34bf2187bc49
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Supplier Status]
 
+		annotation SummarizationSetBy = Automatic
+
 	column 'First Invoice Year'
 		lineageTag: 78278240-c3e8-4841-bd29-04b7b366fbf9
+		summarizeBy: sum
 		isNameInferred
 		sourceColumn: [First Invoice Year]
+
+		annotation SummarizationSetBy = Automatic
 
 	partition Supplier = calculated
 		mode: import

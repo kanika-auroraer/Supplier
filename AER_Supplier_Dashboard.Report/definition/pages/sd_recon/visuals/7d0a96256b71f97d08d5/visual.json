@@ -1,0 +1,548 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "7d0a96256b71f97d08d5",
+  "position": {
+    "x": 290,
+    "y": 586,
+    "z": 1019,
+    "height": 486,
+    "width": 1610,
+    "tabOrder": 1019
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold gold_gl_fact_table"
+                    }
+                  },
+                  "Property": "gje_subledgervoucher"
+                }
+              },
+              "queryRef": "gold gold_gl_fact_table.gje_subledgervoucher",
+              "nativeQueryRef": "gje_subledgervoucher",
+              "displayName": "Voucher"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold gold_gl_fact_table"
+                    }
+                  },
+                  "Property": "gje_journalnumber"
+                }
+              },
+              "queryRef": "gold gold_gl_fact_table.gje_journalnumber",
+              "nativeQueryRef": "gje_journalnumber",
+              "displayName": "Journal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold gold_gl_fact_table"
+                    }
+                  },
+                  "Property": "gje_accountingdate"
+                }
+              },
+              "queryRef": "gold gold_gl_fact_table.gje_accountingdate",
+              "nativeQueryRef": "gje_accountingdate",
+              "displayName": "Accounting date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold gold_gl_fact_table"
+                    }
+                  },
+                  "Property": "gjae_recid"
+                }
+              },
+              "queryRef": "gold gold_gl_fact_table.gjae_recid",
+              "nativeQueryRef": "gjae_recid",
+              "displayName": "GL line ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold gold_gl_fact_table"
+                    }
+                  },
+                  "Property": "ledger_account"
+                }
+              },
+              "queryRef": "gold gold_gl_fact_table.ledger_account",
+              "nativeQueryRef": "ledger_account",
+              "displayName": "Ledger account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "silver silver_mainaccount"
+                    }
+                  },
+                  "Property": "ma_name"
+                }
+              },
+              "queryRef": "silver silver_mainaccount.ma_name",
+              "nativeQueryRef": "ma_name",
+              "displayName": "Main account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold region"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "gold region.description",
+              "nativeQueryRef": "description",
+              "displayName": "Region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold office"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "gold office.description",
+              "nativeQueryRef": "description",
+              "displayName": "Office"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold cost_centre"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "gold cost_centre.description",
+              "nativeQueryRef": "description",
+              "displayName": "Cost centre"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold gold_gl_fact_table"
+                    }
+                  },
+                  "Property": "postingtype"
+                }
+              },
+              "queryRef": "gold gold_gl_fact_table.postingtype",
+              "nativeQueryRef": "postingtype",
+              "displayName": "Posting type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold gold_gl_fact_table"
+                    }
+                  },
+                  "Property": "description"
+                }
+              },
+              "queryRef": "gold gold_gl_fact_table.description",
+              "nativeQueryRef": "description",
+              "displayName": "GL description"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Supplier Measures"
+                    }
+                  },
+                  "Property": "GL Line Supplier"
+                }
+              },
+              "queryRef": "_Supplier Measures.GL Line Supplier",
+              "nativeQueryRef": "GL Line Supplier",
+              "displayName": "Supplier"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Supplier Measures"
+                    }
+                  },
+                  "Property": "GL Line Invoice"
+                }
+              },
+              "queryRef": "_Supplier Measures.GL Line Invoice",
+              "nativeQueryRef": "GL Line Invoice",
+              "displayName": "Invoice"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Supplier Measures"
+                    }
+                  },
+                  "Property": "GL Line Amount"
+                }
+              },
+              "queryRef": "_Supplier Measures.GL Line Amount",
+              "nativeQueryRef": "GL Line Amount",
+              "displayName": "GL amount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Supplier Measures"
+                    }
+                  },
+                  "Property": "GL Line Cost Amount"
+                }
+              },
+              "queryRef": "_Supplier Measures.GL Line Cost Amount",
+              "nativeQueryRef": "GL Line Cost Amount",
+              "displayName": "Counted in Total Cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Supplier Measures"
+                    }
+                  },
+                  "Property": "GL Line In Cost"
+                }
+              },
+              "queryRef": "_Supplier Measures.GL Line In Cost",
+              "nativeQueryRef": "GL Line In Cost",
+              "displayName": "In Total Cost?"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold gold_gl_fact_table"
+                  }
+                },
+                "Property": "gje_subledgervoucher"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6EBF0'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2933'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE3EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2933'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GL Line Detail for Supplier Invoice Vouchers'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Supplier Measures"
+                    }
+                  },
+                  "Property": "Filter Context Label"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B6B7B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

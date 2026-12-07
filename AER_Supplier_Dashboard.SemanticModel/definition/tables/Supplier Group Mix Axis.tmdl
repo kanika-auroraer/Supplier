@@ -5,6 +5,7 @@ table 'Supplier Group Mix Axis'
 
 	/// Supplier group category for the contribution visual; Other represents all selected groups outside the top four.
 	column 'Group Label'
+		lineageTag: 1aa35151-d60f-403a-9295-dd35330dc5f9
 		isNameInferred
 		sourceColumn: [Group Label]
 
