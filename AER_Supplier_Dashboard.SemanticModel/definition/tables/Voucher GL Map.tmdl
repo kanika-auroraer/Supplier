@@ -1,0 +1,24 @@
+/// One row per vendor voucher with the dominant GL Region|Cost centre (largest absolute non-liability posting). Used to give invoices a Region and Cost Centre.
+table 'Voucher GL Map'
+	isHidden
+	lineageTag: c38b4201-f1fc-42f3-ae79-f1bb46a199c9
+
+	column Voucher
+		lineageTag: cacd13a5-eadf-4041-87aa-61f2a63e38a0
+		isNameInferred
+		sourceColumn: [Voucher]
+
+	column RC
+		lineageTag: 0468b1cd-937a-4650-b112-38975673e7bf
+		isNameInferred
+		sourceColumn: [RC]
+
+	partition 'Voucher GL Map' = calculated
+		mode: import
+		source =
+				VAR gl = SELECTCOLUMNS(FILTER('gold gold_gl_fact_table', 'gold gold_gl_fact_table'[gje_subledgervoucher] <> "" && 'gold gold_gl_fact_table'[postingtype] <> 41), "Voucher", 'gold gold_gl_fact_table'[gje_subledgervoucher], "RC", 'gold gold_gl_fact_table'[Region] & "|" & 'gold gold_gl_fact_table'[Cost_centre], "Amt", ABS('gold gold_gl_fact_table'[accounting_currency_amount]))
+				VAR grp = GROUPBY(gl, [Voucher], [RC], "Amt2", SUMX(CURRENTGROUP(), [Amt]))
+				VAR mx = GROUPBY(grp, [Voucher], "MaxAmt", MAXX(CURRENTGROUP(), [Amt2]))
+				VAR j = NATURALINNERJOIN(grp, mx)
+				RETURN GROUPBY(FILTER(j, [Amt2] = [MaxAmt]), [Voucher], "RC", MINX(CURRENTGROUP(), [RC]))
+

@@ -1,0 +1,22 @@
+/// Disconnected axis for the supplier-group contribution visual; contains each group and the dynamic Other bucket.
+table 'Supplier Group Mix Axis'
+	isHidden
+	lineageTag: 55516354-5b8b-40a1-9d2b-b2040a4dfbdb
+
+	/// Supplier group category for the contribution visual; Other represents all selected groups outside the top four.
+	column 'Group Label'
+		lineageTag: 1aa35151-d60f-403a-9295-dd35330dc5f9
+		isNameInferred
+		sourceColumn: [Group Label]
+
+	partition 'Supplier Group Mix Axis' = calculated
+		mode: import
+		source =
+				UNION(
+				    SELECTCOLUMNS(
+				        FILTER(VALUES('Supplier'[Supplier Group]), NOT ISBLANK('Supplier'[Supplier Group])),
+				        "Group Label", 'Supplier'[Supplier Group]
+				    ),
+				    ROW("Group Label", "Other")
+				)
+

@@ -433,10 +433,51 @@ table 'gold gold_vendor_fact_table'
 		dataType: int64
 		formatString: 0
 		lineageTag: 3d6b70da-54f9-42b3-84db-5e76eecdeaaa
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: svgje_generaljournalentry
 
 		annotation SummarizationSetBy = Automatic
+
+	/// Invoice header amount (accounting currency) allocated evenly across the rows of the same journal so it can be summed without double counting.
+	column 'Invoice Spend' = DIVIDE('gold gold_vendor_fact_table'[vijour_invoiceamountmst], CALCULATE(COUNTROWS('gold gold_vendor_fact_table'), ALLEXCEPT('gold gold_vendor_fact_table', 'gold gold_vendor_fact_table'[vijour_recid])))
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: f950eb9b-6de1-4ff7-9f20-ad8a5e146ed2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO Number' = IF(NOT ISBLANK('gold gold_vendor_fact_table'[vitrans_origpurchid]) && 'gold gold_vendor_fact_table'[vitrans_origpurchid] <> "", 'gold gold_vendor_fact_table'[vitrans_origpurchid])
+		dataType: string
+		lineageTag: aab47755-7e9d-4c55-921d-3a51f9a3ae0d
+		summarizeBy: none
+
+	/// Invoice line amount for lines raised against a purchase order.
+	column 'PO Value' = IF(NOT ISBLANK('gold gold_vendor_fact_table'[PO Number]), 'gold gold_vendor_fact_table'[vitrans_lineamountmst])
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 5dc0385c-b508-4a48-8162-7e2d92604a75
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GL Region Cost Centre Key' = LOOKUPVALUE('Voucher GL Map'[RC], 'Voucher GL Map'[Voucher], 'gold gold_vendor_fact_table'[svgje_voucher])
+		dataType: string
+		isHidden
+		lineageTag: 0c1b0eaf-0b15-450b-91c3-bf4893ccd30a
+		summarizeBy: none
+
+	/// Region of the dominant GL posting of the invoice voucher.
+	column Region = VAR rc = 'gold gold_vendor_fact_table'[GL Region Cost Centre Key] VAR r = IF(ISBLANK(rc), BLANK(), LEFT(rc, SEARCH("|", rc) - 1)) RETURN IF(ISBLANK(r) || r = "", "Unallocated", r)
+		dataType: string
+		lineageTag: 9a67ef46-8c6e-4ef4-8c4e-4c560e9693f4
+		summarizeBy: none
+
+	/// Cost centre of the dominant GL posting of the invoice voucher.
+	column 'Cost Centre' = VAR rc = 'gold gold_vendor_fact_table'[GL Region Cost Centre Key] VAR c = IF(ISBLANK(rc), BLANK(), MID(rc, SEARCH("|", rc) + 1, 50)) VAR d = LOOKUPVALUE('gold cost_centre'[description], 'gold cost_centre'[value], c) RETURN IF(ISBLANK(c) || c = "", "Unallocated", IF(ISBLANK(d), c, c & " - " & d))
+		dataType: string
+		lineageTag: 3d8e6906-0cfd-4a55-9060-7cc08664156a
+		summarizeBy: none
 
 	partition 'gold gold_vendor_fact_table' = m
 		mode: import

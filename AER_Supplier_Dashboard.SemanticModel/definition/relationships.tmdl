@@ -157,3 +157,21 @@ relationship a1fb1c99-7e83-a50f-92ba-26e59c6a063a
 	fromColumn: 'gold gold_gl_fact_table'.Product
 	toColumn: 'gold product'.value
 
+relationship 'gold gold_vendor_fact_table_vtab_accountnum_Supplier_Account Number'
+	fromColumn: 'gold gold_vendor_fact_table'.vtab_accountnum
+	toColumn: Supplier.'Account Number'
+
+relationship 'gold gold_vendor_fact_table_vijour_invoicedate_gold date_dim_table_date'
+	fromColumn: 'gold gold_vendor_fact_table'.vijour_invoicedate
+	toColumn: 'gold date_dim_table'.date
+
+relationship 72d4b2f6-2040-7790-c04b-97fd901e6bf2
+	fromColumn: 'gold gold_gl_fact_table'.Main_account
+	toColumn: 'silver silver_mainaccount'.ma_id
+
+relationship 45c9ae4f-38fa-9ffc-a854-87c673f4dcc1
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'gold gold_gl_fact_table'.gje_recid
+	toColumn: 'gold gold_vendor_fact_table'.svgje_generaljournalentry
+

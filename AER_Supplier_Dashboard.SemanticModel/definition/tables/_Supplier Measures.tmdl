@@ -1,0 +1,717 @@
+/// Measure container
+table '_Supplier Measures'
+	lineageTag: 83b14977-307a-4928-963f-e6be7ea07909
+
+	/// Supplier spend. Invoice-header basis (each invoice counted once) unless a GL dimension (Region, Office, Cost Centre, Team, Product, Main Account) is on the axis or a slicer, in which case the GL posted amount is used so spend is allocated without double counting.
+	measure 'Total Spend' = IF(ISFILTERED('gold region') || ISFILTERED('gold office') || ISFILTERED('gold cost_centre') || ISFILTERED('gold teams') || ISFILTERED('gold product') || ISFILTERED('silver silver_mainaccount'), [GL Posted Amount], [Invoice Value (Header)])
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: cd59c51e-f3f2-4029-a820-1c5ae689a5b5
+
+	measure 'Reference Date' = MIN(MAX('gold date_dim_table'[date]), CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoicedate]), ALL('gold gold_vendor_fact_table')))
+		formatString: dd mmm yyyy
+		displayFolder: Time
+		lineageTag: 081cb878-59a1-4c33-b2ca-bb01af3ac35b
+
+	measure 'Data As Of' = CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoicedate]), ALL('gold gold_vendor_fact_table'))
+		formatString: dd mmm yyyy
+		displayFolder: Time
+		lineageTag: 42c3dadb-b1cb-4f7d-ae74-82e63af33b70
+
+	measure 'YTD Spend' = VAR r = [Reference Date] RETURN CALCULATE([Total Spend], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], DATE(YEAR(r),1,1), r))
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: 450040a1-d86c-4e8e-a3e9-c8fbf39d0da5
+
+	measure 'MTD Spend' = VAR r = [Reference Date] RETURN CALCULATE([Total Spend], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], DATE(YEAR(r),MONTH(r),1), r))
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: 466f8418-ef59-4eb9-8ef5-639cce0f4a25
+
+	measure 'Previous Year Spend' = VAR r = [Reference Date] RETURN CALCULATE([Total Spend], REMOVEFILTERS('gold date_dim_table'), 'gold date_dim_table'[year] = YEAR(r) - 1)
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: 61174480-6504-4d2b-809a-f9ee0137d668
+
+	measure 'Current Year Spend' = VAR r = [Reference Date] RETURN CALCULATE([Total Spend], REMOVEFILTERS('gold date_dim_table'), 'gold date_dim_table'[year] = YEAR(r))
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: d9f716c8-26f2-417e-a372-a89a07b92d01
+
+	/// Prior-year spend for the same elapsed period as YTD
+	measure 'PYTD Spend' = VAR r = [Reference Date] RETURN CALCULATE([Total Spend], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], DATE(YEAR(r)-1,1,1), EDATE(r,-12)))
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: 0991997f-fbd4-48ef-9627-12252927b961
+
+	measure 'Prior Month MTD Spend' = VAR r = [Reference Date] RETURN CALCULATE([Total Spend], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], EDATE(DATE(YEAR(r),MONTH(r),1),-1), EDATE(r,-1)))
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: b086b2cb-8e60-4e6c-87d6-c9cbce6e74c1
+
+	/// YTD vs same period prior year
+	measure 'YoY Spend Growth %' = DIVIDE([YTD Spend] - [PYTD Spend], [PYTD Spend])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Spend
+		lineageTag: 228e47c4-8946-4c11-81c6-6de513cee9d3
+
+	/// Latest complete month vs the month before it.
+	measure 'MoM Spend Growth %' = DIVIDE([Latest Month Spend] - [Prior Month Spend], [Prior Month Spend])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Spend
+		lineageTag: d5942bdd-5c35-4cbe-b338-b5c9461320bf
+
+	measure 'Total Suppliers' = DISTINCTCOUNT('gold gold_vendor_fact_table'[vtab_accountnum])
+		formatString: #,##0
+		displayFolder: Suppliers
+		lineageTag: 897e9012-799b-45f7-9613-976ccc204f80
+
+	/// Invoice within 6 months of latest data date
+	measure 'Active Suppliers' = CALCULATE([Total Suppliers], Supplier[Supplier Status] = "Active")
+		formatString: #,##0
+		displayFolder: Suppliers
+		lineageTag: 73c53d93-22eb-48db-aa2b-609ad4a6bc09
+
+	/// Last invoice 6-12 months before latest data date
+	measure 'Dormant Suppliers' = CALCULATE([Total Suppliers], Supplier[Supplier Status] = "Dormant")
+		formatString: #,##0
+		displayFolder: Suppliers
+		lineageTag: b844b9ec-ef26-4247-a1a7-7244523db0ef
+
+	/// No invoice for more than 12 months
+	measure 'Inactive Suppliers' = CALCULATE([Total Suppliers], Supplier[Supplier Status] = "Inactive")
+		formatString: #,##0
+		displayFolder: Suppliers
+		lineageTag: c80845c2-1ae3-4fed-bcca-66bd78a936b5
+
+	/// Suppliers whose first invoice is in the reference year
+	measure 'New Suppliers' = VAR y = YEAR([Reference Date]) RETURN CALCULATE([Total Suppliers], Supplier[First Invoice Year] = y)
+		formatString: #,##0
+		displayFolder: Suppliers
+		lineageTag: 7971a752-2e48-4ba2-998f-72be717f6277
+
+	measure 'Existing Suppliers' = [Total Suppliers] - [New Suppliers]
+		formatString: #,##0
+		displayFolder: Suppliers
+		lineageTag: d4ca1113-34a5-471b-929b-4b3946acdb73
+
+	/// Counts suppliers with activity in the selected Region and Cost Centre whose latest invoice in that segment is more than 90 days before the global latest invoice date. Ignores Financial Year and Month filters; honors supplier attribute filters.
+	measure 'Suppliers No Txn 3M' =
+			VAR _asOfDate = CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoicedate]), REMOVEFILTERS())
+			VAR _supplierActivity =
+			    SUMMARIZECOLUMNS(
+			        'Supplier'[Account Number],
+			        "Latest Invoice Date", CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoicedate]), REMOVEFILTERS('gold date_dim_table'))
+			    )
+			RETURN
+			    COUNTROWS(FILTER(_supplierActivity, DATEDIFF([Latest Invoice Date], _asOfDate, DAY) > 90))
+		formatString: #,##0
+		displayFolder: Suppliers
+		lineageTag: 765764fe-a687-44ab-a1ec-4893bef35870
+
+	/// Counts suppliers with activity in the selected Region and Cost Centre whose latest invoice in that segment is more than 183 days before the global latest invoice date. Ignores Financial Year and Month filters; honors supplier attribute filters.
+	measure 'Suppliers No Txn 6M' =
+			VAR _asOfDate = CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoicedate]), REMOVEFILTERS())
+			VAR _supplierActivity =
+			    SUMMARIZECOLUMNS(
+			        'Supplier'[Account Number],
+			        "Latest Invoice Date", CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoicedate]), REMOVEFILTERS('gold date_dim_table'))
+			    )
+			RETURN
+			    COUNTROWS(FILTER(_supplierActivity, DATEDIFF([Latest Invoice Date], _asOfDate, DAY) > 183))
+		formatString: #,##0
+		displayFolder: Suppliers
+		lineageTag: 1169c5bf-4ec2-4ce3-8818-bf665bda683c
+
+	/// Counts suppliers with activity in the selected Region and Cost Centre whose latest invoice in that segment is more than 365 days before the global latest invoice date. Ignores Financial Year and Month filters; honors supplier attribute filters.
+	measure 'Suppliers No Txn 12M' =
+			VAR _asOfDate = CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoicedate]), REMOVEFILTERS())
+			VAR _supplierActivity =
+			    SUMMARIZECOLUMNS(
+			        'Supplier'[Account Number],
+			        "Latest Invoice Date", CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoicedate]), REMOVEFILTERS('gold date_dim_table'))
+			    )
+			RETURN
+			    COUNTROWS(FILTER(_supplierActivity, DATEDIFF([Latest Invoice Date], _asOfDate, DAY) > 365))
+		formatString: #,##0
+		displayFolder: Suppliers
+		lineageTag: e74d5d69-4344-4b5c-b220-ac697e081a2a
+
+	measure 'Avg Spend per Supplier' = DIVIDE([Total Spend], [Total Suppliers])
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: 413d099b-2b86-4aaf-9be7-72af0bc69ed0
+
+	measure 'Invoice Count' = DISTINCTCOUNT('gold gold_vendor_fact_table'[vijour_recid])
+		formatString: #,##0
+		displayFolder: Invoices
+		lineageTag: aa5a3fb4-ab3d-4659-8a66-9a3355c1a48b
+
+	measure 'Average Invoice Value' = DIVIDE([Total Spend], [Invoice Count])
+		formatString: #,##0
+		displayFolder: Invoices
+		lineageTag: 39079268-d584-40f8-9dd4-2710372d7d8e
+
+	/// Invoice line value on lines raised against a purchase order
+	measure 'Total PO Value' = SUM('gold gold_vendor_fact_table'[PO Value])
+		formatString: #,##0
+		displayFolder: Purchase Orders
+		lineageTag: 6a5d856a-7ca7-460f-9c62-d2ad5ea83c8f
+
+	measure 'PO Count' = DISTINCTCOUNT('gold gold_vendor_fact_table'[PO Number])
+		formatString: #,##0
+		displayFolder: Purchase Orders
+		lineageTag: 07ac23ca-77ad-4515-aeb8-eadf4e670b39
+
+	measure 'Invoices With PO' = CALCULATE(DISTINCTCOUNT('gold gold_vendor_fact_table'[vijour_recid]), FILTER('gold gold_vendor_fact_table', NOT ISBLANK('gold gold_vendor_fact_table'[PO Number])))
+		formatString: #,##0
+		displayFolder: Purchase Orders
+		lineageTag: 53d4a79a-1e79-46fd-9ba1-0a8da5080573
+
+	measure 'Invoices Without PO' = [Invoice Count] - [Invoices With PO]
+		formatString: #,##0
+		displayFolder: Purchase Orders
+		lineageTag: dc20c32f-4c9a-4b42-9a8d-024e3940bbdf
+
+	/// PO-backed line value as % of total invoice spend
+	measure 'PO Coverage %' = DIVIDE([Total PO Value], [Total Spend])
+		formatString: 0.0%
+		displayFolder: Purchase Orders
+		lineageTag: 9d2e3f4b-d856-46a7-8e65-d8fd72b54d4b
+
+	measure 'Non-PO Spend' = [Total Spend] - [Total PO Value]
+		formatString: #,##0
+		displayFolder: Purchase Orders
+		lineageTag: b2fa5389-42b4-485c-a99c-04e2b10b88cb
+
+	measure 'Selected Top N' = SELECTEDVALUE('Top N'[Top N], 10)
+		formatString: 0
+		displayFolder: Top N
+		lineageTag: cc891e3d-913e-4481-82b2-aa6585343848
+
+	measure 'Supplier Rank' = IF(HASONEVALUE(Supplier[Supplier Label]), RANKX(ALLSELECTED(Supplier[Supplier Label]), [Total Spend], , DESC, Dense))
+		formatString: 0
+		displayFolder: Top N
+		lineageTag: a504e15e-8f25-4519-8dca-f227adbea17b
+
+	/// Use as visual filter = 1
+	measure 'In Top N' = IF([Supplier Rank] <= [Selected Top N], 1, 0)
+		formatString: 0
+		displayFolder: Top N
+		lineageTag: 0d09aea9-1067-4229-a5d9-2dc0822c65c2
+
+	measure 'Top N Spend' = SUMX(TOPN([Selected Top N], ALLSELECTED(Supplier[Supplier Label]), [Total Spend]), [Total Spend])
+		formatString: #,##0
+		displayFolder: Top N
+		lineageTag: e91dbd7a-e584-4fb9-a909-716cb51957df
+
+	measure 'Top N Contribution %' = DIVIDE([Top N Spend], CALCULATE([Total Spend], ALLSELECTED(Supplier[Supplier Label])))
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: f65c2d0d-19df-4a62-abc1-199040aa61f4
+
+	measure 'Top 10 Supplier Spend Contribution %' = DIVIDE(SUMX(TOPN(10, ALLSELECTED(Supplier[Supplier Label]), [Total Spend]), [Total Spend]), CALCULATE([Total Spend], ALLSELECTED(Supplier[Supplier Label])))
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 6b2a5256-5572-4677-a02c-4512c133c274
+
+	measure 'Top 5 Supplier Spend Contribution %' = DIVIDE(SUMX(TOPN(5, ALLSELECTED(Supplier[Supplier Label]), [Total Spend]), [Total Spend]), CALCULATE([Total Spend], ALLSELECTED(Supplier[Supplier Label])))
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 151a1db6-eb4d-4181-b929-3efb74aa1a10
+
+	measure 'Top 20 Supplier Spend Contribution %' = DIVIDE(SUMX(TOPN(20, ALLSELECTED(Supplier[Supplier Label]), [Total Spend]), [Total Spend]), CALCULATE([Total Spend], ALLSELECTED(Supplier[Supplier Label])))
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: e010e036-e2d7-434f-9601-11a962104605
+
+	/// High if top 10 suppliers > 70% of spend, Medium > 50%
+	measure 'Concentration Risk' = VAR t = [Top 10 Supplier Spend Contribution %] RETURN SWITCH(TRUE(), ISBLANK(t), BLANK(), t > 0.7, "High", t > 0.5, "Medium", "Low")
+		displayFolder: Concentration
+		lineageTag: b0d1c025-f07b-4ac2-8bd3-89e0c0e285c0
+
+	measure 'Largest Supplier Share %' = DIVIDE(MAXX(ALLSELECTED(Supplier[Supplier Label]), [Total Spend]), CALCULATE([Total Spend], ALLSELECTED(Supplier[Supplier Label])))
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 2351642c-7e5c-4424-bda4-ee27b011f1a9
+
+	measure 'Spend Share %' = DIVIDE([Total Spend], CALCULATE([Total Spend], ALLSELECTED(Supplier[Supplier Label])))
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: b3d8ca6b-9c8c-4eb3-ba78-4a2be60dabf9
+
+	/// Pareto: share of spend from this supplier and all larger suppliers
+	measure 'Cumulative Spend %' = VAR cur = [Total Spend] VAR tbl = ADDCOLUMNS(ALLSELECTED(Supplier[Supplier Label]), "@s", [Total Spend]) RETURN DIVIDE(SUMX(FILTER(tbl, [@s] >= cur), [@s]), SUMX(tbl, [@s]))
+		formatString: 0.0%
+		displayFolder: Concentration
+		lineageTag: 4a5b1dd2-0916-40f6-ac37-e10569767fd8
+
+	measure 'YoY Spend Change' = [YTD Spend] - [PYTD Spend]
+		formatString: #,##0;-#,##0;0
+		displayFolder: Trend
+		lineageTag: 0f9047ca-388a-4d42-a3ed-b4fa20fecd42
+
+	/// Increasing / Declining / Stable (+-5%) / New based on YTD vs PYTD
+	measure 'Spend Trend' = VAR y = [YTD Spend] VAR p = [PYTD Spend] RETURN SWITCH(TRUE(), ISBLANK(y) && ISBLANK(p), BLANK(), COALESCE(p,0) = 0, "New", COALESCE(y,0) = 0, "Declining", DIVIDE(y - p, p) > 0.05, "Increasing", DIVIDE(y - p, p) < -0.05, "Declining", "Stable")
+		displayFolder: Trend
+		lineageTag: a73a2610-b4cb-4556-8106-95f9236cc0a8
+
+	measure 'Trend Sort' = SWITCH([Spend Trend], "Increasing", 1, "Stable", 2, "Declining", 3, "New", 4, 9)
+		formatString: 0
+		isHidden
+		displayFolder: Trend
+		lineageTag: 70211c0b-34d5-430a-81cc-2617bb3a3557
+
+	measure 'Total Historical Spend' = CALCULATE([Total Spend], REMOVEFILTERS('gold date_dim_table'))
+		formatString: #,##0
+		displayFolder: Supplier Detail
+		lineageTag: 4f25cf78-af69-4c07-9a38-6b5c3cb5df8a
+
+	measure 'Supplier Name Display' = SELECTEDVALUE(Supplier[Supplier Name], "Multiple suppliers")
+		displayFolder: Supplier Detail
+		lineageTag: 50b70211-e03e-4d23-97b8-ed78620ab147
+
+	measure 'Supplier Account Display' = SELECTEDVALUE(Supplier[Account Number], "Multiple")
+		displayFolder: Supplier Detail
+		lineageTag: fdf36645-c4cb-4fe8-9e4e-d9b53f05beb4
+
+	measure 'Supplier Group Display' = SELECTEDVALUE(Supplier[Supplier Group], "Multiple")
+		displayFolder: Supplier Detail
+		lineageTag: 9726cac2-7321-472b-8f16-97846fca4126
+
+	measure 'Supplier Status Display' = SELECTEDVALUE(Supplier[Supplier Status], "Multiple")
+		displayFolder: Supplier Detail
+		lineageTag: 715b670a-1438-4230-9e63-4ca559147773
+
+	measure 'Supplier Company Display' = SELECTEDVALUE(Supplier[Company], "Multiple")
+		displayFolder: Supplier Detail
+		lineageTag: e7ae0fd4-0436-4606-8a74-1b6793cffa9d
+
+	measure 'Supplier Regions' = CONCATENATEX(VALUES('gold gold_vendor_fact_table'[Region]), 'gold gold_vendor_fact_table'[Region], ", ")
+		displayFolder: Supplier Detail
+		lineageTag: 8b610948-0aef-4892-9493-a287bba02bc3
+
+	measure 'Selection Header' = [Supplier Name Display] & "  |  " & [Supplier Account Display]
+		displayFolder: Supplier Detail
+		lineageTag: d4710d1e-93ba-4cf0-88d3-aa7b986cfcde
+
+	/// Returns spend for each of the four largest supplier groups in the current selection and rolls all remaining selected groups into Other. The disconnected axis supports the Supplier Group slicer.
+	measure 'Supplier Group Spend (Top 4 + Other)' =
+			VAR _axisGroup = SELECTEDVALUE('Supplier Group Mix Axis'[Group Label])
+			VAR _groups =
+			    ADDCOLUMNS(
+			        ALLSELECTED('Supplier'[Supplier Group]),
+			        "@Spend", CALCULATE([Total Spend])
+			    )
+			VAR _topFour = TOPN(4, _groups, [@Spend], DESC, 'Supplier'[Supplier Group], ASC)
+			VAR _groupSpend = SUMX(FILTER(_topFour, 'Supplier'[Supplier Group] = _axisGroup), [@Spend])
+			VAR _otherSpend = SUMX(EXCEPT(_groups, _topFour), [@Spend])
+			RETURN
+			    SWITCH(TRUE(), ISBLANK(_axisGroup), BLANK(), _axisGroup = "Other", _otherSpend, _groupSpend)
+		formatString: #,##0
+		displayFolder: Concentration
+		lineageTag: 1fe2137f-ee8b-46d1-ba3b-59913192a858
+
+	/// Net GL amount posted on the expense/tax side of supplier-invoice vouchers (all GL lines except vendor-control posting type 41). Vouchers balance, so this equals the vendor-control credit in total, and it is additive across Region, Office, Cost Centre, Team, Product and Main Account. Linked through the many-to-many on voucher (gje_recid = svgje_generaljournalentry).
+	measure 'GL Posted Amount' = CALCULATE(SUM('gold gold_gl_fact_table'[accounting_currency_amount]), 'gold gold_vendor_fact_table', 'gold gold_gl_fact_table'[postingtype] <> 41)
+		formatString: #,##0
+		displayFolder: General Ledger
+		lineageTag: 94aca5e9-6fa7-424e-97cd-68e119ed289a
+
+	/// Invoice header amount (accounting currency) allocated across invoice lines so each invoice is counted once.
+	measure 'Invoice Value (Header)' = SUM('gold gold_vendor_fact_table'[Invoice Spend])
+		formatString: #,##0
+		displayFolder: General Ledger
+		lineageTag: 5b899adf-5454-49d7-80aa-8be8980bf43c
+
+	/// Invoice header value minus GL posted amount. Valid by month, supplier or invoice; not by GL dimension (an invoice can post to several regions/accounts).
+	measure 'Reconciliation Difference' = [Invoice Value (Header)] - [GL Posted Amount]
+		formatString: #,##0;-#,##0;0
+		displayFolder: General Ledger
+		lineageTag: 831a6c27-fe5f-4f44-81a2-ce017a29e794
+
+	measure 'Reconciliation Difference %' = DIVIDE([Reconciliation Difference], [Invoice Value (Header)])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: General Ledger
+		lineageTag: b357936c-3cf4-468d-bf01-2b3aff942ebb
+
+	/// Reconciled < 0.5% difference, Review < 3%, otherwise Investigate.
+	measure 'Reconciliation Status' = VAR p = ABS([Reconciliation Difference %]) RETURN SWITCH(TRUE(), ISBLANK([Invoice Value (Header)]), BLANK(), p < 0.005, "Reconciled", p < 0.03, "Review", "Investigate")
+		displayFolder: General Ledger
+		lineageTag: ba741852-d1c7-4106-9866-57c1956a9251
+
+	measure 'GL Voucher Count' = CALCULATE(DISTINCTCOUNT('gold gold_gl_fact_table'[gje_recid]), 'gold gold_vendor_fact_table')
+		formatString: #,##0
+		displayFolder: General Ledger
+		lineageTag: 3364289d-427e-4a5d-ba2c-e5b7c231ffe7
+
+	measure 'Invoices Not Posted to GL' = CALCULATE(DISTINCTCOUNT('gold gold_vendor_fact_table'[vijour_recid]), 'gold gold_vendor_fact_table'[svgje_generaljournalentry] = BLANK())
+		formatString: #,##0
+		displayFolder: General Ledger
+		lineageTag: eb1e6149-019b-4bb9-b6d9-abc1b51fd6da
+
+	/// Gross invoiced value: positive invoice headers only, before credit notes.
+	measure 'Total Invoice Value' = SUMX(SUMMARIZE('gold gold_vendor_fact_table', 'gold gold_vendor_fact_table'[vijour_recid], "@a", MAX('gold gold_vendor_fact_table'[vijour_invoiceamountmst])), MAX([@a], 0))
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: 7f1cd93b-d33e-4737-9543-5b6fa88f9081
+
+	/// Value of negative invoices (credit notes) netted off in Total Spend.
+	measure 'Credit Notes Value' = [Total Invoice Value] - [Invoice Value (Header)]
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: f8363a34-8421-4ff9-b3bc-e0abb5c4d4fd
+
+	measure 'Total Supplier Spend' = [Total Spend]
+		formatString: #,##0
+		displayFolder: Spend
+		lineageTag: b9323995-a6bc-40bf-afc8-015e9387cea9
+
+	/// Start of the latest complete month on or before the reference date.
+	measure 'Latest Month Start' = VAR r = [Reference Date] RETURN IF(r = EOMONTH(r, 0), DATE(YEAR(r), MONTH(r), 1), EDATE(DATE(YEAR(r), MONTH(r), 1), -1))
+		formatString: dd mmm yyyy
+		displayFolder: Time
+		lineageTag: 95de834a-b5d1-486f-96ee-9b1836f716cb
+
+	measure 'Latest Month Label' = FORMAT([Latest Month Start], "mmm yyyy")
+		displayFolder: Time
+		lineageTag: f3b2d894-a33f-4089-be82-08338f300aa6
+
+	measure 'Latest Month Spend' = VAR s = [Latest Month Start] RETURN CALCULATE([Total Spend], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], s, EOMONTH(s, 0)))
+		formatString: #,##0
+		displayFolder: Time
+		lineageTag: 80f4bbaf-561b-4222-aab1-6a8e8666c6d5
+
+	measure 'Prior Month Spend' = VAR s = [Latest Month Start] RETURN CALCULATE([Total Spend], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], EDATE(s, -1), EOMONTH(s, -1)))
+		formatString: #,##0
+		displayFolder: Time
+		lineageTag: dc7a0987-1020-41b2-9e56-f0a9d56b1803
+
+	measure 'Spend Same Period Last Year' = CALCULATE([Total Spend], SAMEPERIODLASTYEAR('gold date_dim_table'[date]))
+		formatString: #,##0
+		displayFolder: Time
+		lineageTag: 660ca266-8d9f-4245-a1ac-5472d9627d21
+
+	/// Reference year spend vs previous calendar year spend.
+	measure 'Year Growth %' = DIVIDE([Current Year Spend] - [Previous Year Spend], [Previous Year Spend])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Trend
+		lineageTag: e9d32591-99e3-472f-b445-012072621ce9
+
+	/// Spend concentration indicator only (top 10 suppliers share: High > 70%, Medium > 50%). It does not rate any supplier's financial or operational risk.
+	measure 'Concentration Level' = VAR t = [Top 10 Supplier Spend Contribution %] RETURN SWITCH(TRUE(), ISBLANK(t), BLANK(), t > 0.7, "High", t > 0.5, "Medium", "Low")
+		displayFolder: Concentration
+		lineageTag: 60773816-6141-41f4-adee-8fe99df8336a
+
+	/// Warning when a single supplier is 5% or more of selected spend.
+	measure 'Dependency Flag' = VAR s = [Spend Share %] RETURN IF(ISBLANK(s), BLANK(), IF(s >= 0.05, UNICHAR(9888) & " >5% of spend", ""))
+		displayFolder: Concentration
+		lineageTag: f458993b-abd9-4627-9eb1-9be8d02678a1
+
+	/// Flags suppliers whose YTD spend moved more than 50% vs the same period last year.
+	measure 'Spend Change Flag' = VAR y = [YTD Spend] VAR p = [PYTD Spend] VAR g = DIVIDE(y - p, p) RETURN SWITCH(TRUE(), COALESCE(p, 0) <= 0 || ISBLANK(y), "", g >= 0.5, UNICHAR(9650) & " Up >50%", g <= -0.5, UNICHAR(9660) & " Down >50%", "")
+		displayFolder: Trend
+		lineageTag: 83205478-3156-4411-8663-8a1fb4de1f45
+
+	/// Coefficient of variation of monthly spend (std dev / mean) over the selected months; needs at least 6 months of spend.
+	measure 'Spend Volatility (CV)' = VAR m = ADDCOLUMNS(CALCULATETABLE(VALUES('gold date_dim_table'[Year Month]), ALLSELECTED('gold date_dim_table')), "@s", [Total Spend]) VAR mm = FILTER(m, NOT ISBLANK([@s])) RETURN IF(COUNTROWS(mm) >= 6, DIVIDE(STDEVX.P(mm, [@s]), AVERAGEX(mm, [@s])))
+		formatString: 0.00
+		displayFolder: Risk Indicators
+		lineageTag: c34eb0e2-8838-422a-a807-f1eb308c72c5
+
+	/// How many standard deviations this month's spend is from the average monthly spend of the same selection.
+	measure 'Monthly Spend Z-Score' = VAR cur = [Total Spend] VAR m = ADDCOLUMNS(CALCULATETABLE(VALUES('gold date_dim_table'[Year Month]), ALLSELECTED('gold date_dim_table')), "@s", [Total Spend]) VAR mm = FILTER(m, NOT ISBLANK([@s])) VAR a = AVERAGEX(mm, [@s]) VAR sd = STDEVX.P(mm, [@s]) RETURN IF(NOT ISBLANK(cur) && COUNTROWS(mm) >= 6 && sd > 0, DIVIDE(cur - a, sd))
+		formatString: 0.0
+		displayFolder: Risk Indicators
+		lineageTag: a57ec96f-eeec-4d6f-ae1a-5d98f98f3a23
+
+	/// Spike / Drop when monthly spend is more than 2 standard deviations from the average.
+	measure 'Unusual Spend Flag' = VAR z = [Monthly Spend Z-Score] RETURN SWITCH(TRUE(), ISBLANK(z), "", z >= 2, UNICHAR(9650) & " Spike", z <= -2, UNICHAR(9660) & " Drop", "")
+		displayFolder: Risk Indicators
+		lineageTag: 76775c8a-b05a-4f2f-a22c-2c8d3d9633b4
+
+	/// 99th percentile of invoice amounts across all data. Invoices at or above it are treated as high-value.
+	measure 'High Value Threshold' = CALCULATE(PERCENTILE.INC('gold gold_vendor_fact_table'[vijour_invoiceamountmst], 0.99), REMOVEFILTERS())
+		formatString: #,##0
+		displayFolder: Risk Indicators
+		lineageTag: bfe09ca4-2f1f-40d3-9ba9-1fb444052a85
+
+	measure 'High Value Invoice Flag' = IF([Invoice Value (Header)] >= [High Value Threshold], 1, 0)
+		formatString: 0
+		displayFolder: Risk Indicators
+		lineageTag: cd3529f4-b789-482b-acd8-9b7ccb458617
+
+	measure 'High Value Invoice Count' = SUMX(VALUES('gold gold_vendor_fact_table'[vijour_recid]), IF(CALCULATE(MAX('gold gold_vendor_fact_table'[vijour_invoiceamountmst])) >= [High Value Threshold], 1, 0))
+		formatString: #,##0
+		displayFolder: Risk Indicators
+		lineageTag: 38e71e00-9174-48a8-aee5-08d5b47b0bf3
+
+	/// Subtitle shown on charts so titles reflect the active slicer selections.
+	measure 'Filter Context Label' = VAR fy = IF(ISFILTERED('gold date_dim_table'[Financial Year]), IF(HASONEVALUE('gold date_dim_table'[Financial Year]), SELECTEDVALUE('gold date_dim_table'[Financial Year]), "Multiple FYs"), "All Years") VAR rg = IF(ISFILTERED('gold region'[description]), IF(HASONEVALUE('gold region'[description]), SELECTEDVALUE('gold region'[description]), "Multiple Regions"), "All Regions") VAR cc = IF(ISFILTERED('gold cost_centre'[description]), IF(HASONEVALUE('gold cost_centre'[description]), SELECTEDVALUE('gold cost_centre'[description]), "Multiple Cost Centres"), "All Cost Centres") VAR sp = IF(ISFILTERED(Supplier[Supplier Label]), IF(HASONEVALUE(Supplier[Supplier Label]), SELECTEDVALUE(Supplier[Supplier Label]), "Multiple Suppliers"), "All Suppliers") RETURN fy & "  |  " & rg & "  |  " & cc & "  |  " & sp
+		displayFolder: Titles
+		lineageTag: 0c7c3bfe-3a46-460d-958e-dfea7cf75544
+
+	measure 'Insight - Movement' = VAR g = [YoY Spend Growth %] VAR y = [YTD Spend] VAR p = [PYTD Spend] RETURN IF(ISBLANK(y) && ISBLANK(p), "No spend in the current selection.", "Spend YTD is " & FORMAT(y / 1000000, "#,##0.0") & "M, " & IF(ISBLANK(g), "with no prior-year comparison.", IF(g >= 0, "up ", "down ") & FORMAT(ABS(g), "0.0%") & " on the same period last year (" & FORMAT(p / 1000000, "#,##0.0") & "M)."))
+		displayFolder: Insights
+		lineageTag: 96b26412-a2b2-4c1e-8b00-bc12577d6702
+
+	measure 'Insight - Top Supplier' = VAR t = TOPN(1, ALLSELECTED(Supplier[Supplier Label]), [Total Spend], DESC) VAR v = MAXX(t, [Total Spend]) RETURN IF(ISBLANK(v), "No supplier spend in the current selection.", "Highest-spending supplier: " & MAXX(t, Supplier[Supplier Label]) & " - " & FORMAT(v / 1000000, "#,##0.0") & "M (" & FORMAT(DIVIDE(v, CALCULATE([Total Spend], ALLSELECTED(Supplier[Supplier Label]))), "0.0%") & " of spend).")
+		displayFolder: Insights
+		lineageTag: 7f8a48c8-1b36-41cf-bdb9-defa4373e95a
+
+	measure 'Insight - Top Region' = VAR t = TOPN(1, FILTER(ALLSELECTED('gold region'[description]), NOT ISBLANK('gold region'[description])), [GL Posted Amount], DESC) VAR v = MAXX(t, [GL Posted Amount]) RETURN IF(ISBLANK(v), "No regional GL postings in the current selection.", "Highest-spending region: " & MAXX(t, 'gold region'[description]) & " - " & FORMAT(v / 1000000, "#,##0.0") & "M (" & FORMAT(DIVIDE(v, CALCULATE([GL Posted Amount], ALLSELECTED('gold region'[description]))), "0.0%") & " of GL-posted spend).")
+		displayFolder: Insights
+		lineageTag: a3636757-18cd-4bc0-ba41-096439305c47
+
+	measure 'Insight - Top Cost Centre' = VAR t = TOPN(1, FILTER(ALLSELECTED('gold cost_centre'[description]), NOT ISBLANK('gold cost_centre'[description])), [GL Posted Amount], DESC) VAR v = MAXX(t, [GL Posted Amount]) RETURN IF(ISBLANK(v), "No cost centre GL postings in the current selection.", "Highest-spending cost centre: " & MAXX(t, 'gold cost_centre'[description]) & " - " & FORMAT(v / 1000000, "#,##0.0") & "M (" & FORMAT(DIVIDE(v, CALCULATE([GL Posted Amount], ALLSELECTED('gold cost_centre'[description]))), "0.0%") & " of GL-posted spend).")
+		displayFolder: Insights
+		lineageTag: e75362e0-794f-4a9f-810d-4bf8d76adb88
+
+	measure 'Insight - Concentration' = VAR c = [Top 10 Supplier Spend Contribution %] RETURN IF(ISBLANK(c), "No supplier spend in the current selection.", "Top 10 suppliers account for " & FORMAT(c, "0.0%") & " of spend (top 5: " & FORMAT([Top 5 Supplier Spend Contribution %], "0.0%") & "). Concentration level: " & [Concentration Level] & ".")
+		displayFolder: Insights
+		lineageTag: b4dda546-553b-4ea3-87d6-b66b05f07474
+
+	measure 'Insight - Significant Changes' = VAR up = TOPN(1, ALLSELECTED(Supplier[Supplier Label]), [YoY Spend Change], DESC) VAR dn = TOPN(1, ALLSELECTED(Supplier[Supplier Label]), [YoY Spend Change], ASC) VAR u = MAXX(up, [YoY Spend Change]) VAR d = MAXX(dn, [YoY Spend Change]) RETURN IF(ISBLANK(u) && ISBLANK(d), "No year-on-year movement to report.", "Largest YTD increase: " & MAXX(up, Supplier[Supplier Label]) & " (" & FORMAT(u / 1000000, "+#,##0.0;-#,##0.0") & "M). Largest decrease: " & MAXX(dn, Supplier[Supplier Label]) & " (" & FORMAT(d / 1000000, "+#,##0.0;-#,##0.0") & "M).")
+		displayFolder: Insights
+		lineageTag: 8285402d-ec47-4db5-9f62-88b541cd674e
+
+	/// Amber when spend is rising, green when falling.
+	measure 'Color YoY' = VAR g = [YoY Spend Growth %] RETURN IF(ISBLANK(g), "#0B2A4A", IF(g > 0, "#D98E04", "#1E9E6A"))
+		displayFolder: Formatting
+		lineageTag: 334d1fdc-d4ef-414e-a5d8-df0ff6e61160
+
+	measure 'Color MoM' = VAR g = [MoM Spend Growth %] RETURN IF(ISBLANK(g), "#0B2A4A", IF(g > 0, "#D98E04", "#1E9E6A"))
+		displayFolder: Formatting
+		lineageTag: 4a20aad8-c29f-4d44-ae1b-d7921fba2bb8
+
+	measure 'Color Variance' = VAR g = [YoY Spend Change] RETURN IF(ISBLANK(g), "#0B2A4A", IF(g > 0, "#D98E04", "#1E9E6A"))
+		displayFolder: Formatting
+		lineageTag: 2ee373f9-bbf7-4db9-b315-0a2977fe300d
+
+	measure 'Color Reconciliation' = SWITCH([Reconciliation Status], "Reconciled", "#1E9E6A", "Review", "#D98E04", "Investigate", "#C0392B", "#0B2A4A")
+		displayFolder: Formatting
+		lineageTag: 3579c2de-7cc6-40ee-ade8-a80e0046c4d4
+
+	measure 'Color Concentration' = SWITCH([Concentration Level], "High", "#C0392B", "Medium", "#D98E04", "Low", "#1E9E6A", "#0B2A4A")
+		displayFolder: Formatting
+		lineageTag: 9c3b72d3-e01c-46eb-a248-f64be7eaaf30
+
+	measure 'Unusual Month Indicator' = VAR z = [Monthly Spend Z-Score] RETURN IF(ISBLANK(z), BLANK(), IF(ABS(z) >= 2, 1, 0))
+		formatString: 0
+		displayFolder: Risk Indicators
+		lineageTag: a0e47e5d-8456-44a8-aed2-0ea1fdc7f278
+
+	/// Total supplier cost: net GL amount posted on supplier-invoice vouchers (expense and tax lines; the AP control line, posting type 41, is excluded). One basis everywhere, so Region, Office, Cost Centre and Main Account slices add back to the total.
+	measure 'Total Cost' = [GL Posted Amount]
+		formatString: #,##0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: 210e8c30-efce-4bb8-9860-9692996c39be
+
+	/// Rank of the supplier by Total Cost within the current filter selection.
+	measure 'Cost Rank' = IF(ISINSCOPE(Supplier[Supplier Label]), VAR c = [Total Cost] RETURN IF(NOT ISBLANK(c), RANKX(ALLSELECTED(Supplier[Supplier Label]), [Total Cost], c, DESC, Dense)))
+		formatString: 0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: c1f6a476-10b2-4843-9533-71e0bf7f8e8f
+
+	/// 1 when the supplier is inside the selected Top N by cost (Top N slicer, default 10).
+	measure 'Top N Cost Flag' = VAR r = [Cost Rank] RETURN IF(NOT ISBLANK(r) && r <= [Selected Top N], 1, 0)
+		formatString: 0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: c03c7611-591d-47dc-a56f-2f632d657f6d
+
+	/// Dynamic title for the Top N supplier chart.
+	measure 'Top N Cost Title' = "Top " & [Selected Top N] & " Suppliers by Cost"
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: d20205fd-000b-40ed-b0ff-b834420bbca5
+
+	/// Share of total cost held by the selected Top N suppliers.
+	measure 'Top N Cost Share %' = DIVIDE(SUMX(TOPN([Selected Top N], ALLSELECTED(Supplier[Supplier Label]), [Total Cost], DESC), [Total Cost]), CALCULATE([Total Cost], ALLSELECTED(Supplier[Supplier Label])))
+		formatString: 0.0%
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: 2b7855d0-7c83-4ac4-b6c1-d7b18757fab2
+
+	/// Supplier cost as a share of total cost in the current selection.
+	measure 'Cost Share %' = DIVIDE([Total Cost], CALCULATE([Total Cost], ALLSELECTED(Supplier)))
+		formatString: 0.0%
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: 1a0c722c-4191-4f55-a3bb-9ea591ddad95
+
+	/// Cost threshold for the supplier metric table (Cost Threshold slicer, default 1,000,000).
+	measure 'Selected Cost Threshold' = SELECTEDVALUE('Cost Threshold'[Cost Threshold], 1000000)
+		formatString: #,##0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: e6d453a4-11d6-4a02-b38e-69ccd28f610d
+
+	/// 1 when the supplier's Total Cost is at or above the selected threshold.
+	measure 'Above Threshold Flag' = VAR c = [Total Cost] RETURN IF(NOT ISBLANK(c) && c >= [Selected Cost Threshold], 1, 0)
+		formatString: 0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: 464b72e9-eae3-499e-80b6-321758a431eb
+
+	/// Number of suppliers whose Total Cost is at or above the threshold.
+	measure 'Suppliers Above Threshold' = VAR t = [Selected Cost Threshold] RETURN COUNTROWS(FILTER(VALUES(Supplier[Supplier Label]), VAR c = [Total Cost] RETURN NOT ISBLANK(c) && c >= t))
+		formatString: #,##0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: df28897c-9b16-4853-a935-a0f023961b89
+
+	/// Total Cost of the suppliers at or above the threshold.
+	measure 'Cost Above Threshold' = VAR t = [Selected Cost Threshold] RETURN SUMX(FILTER(VALUES(Supplier[Supplier Label]), VAR c = [Total Cost] RETURN NOT ISBLANK(c) && c >= t), [Total Cost])
+		formatString: #,##0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: e149702c-ebe1-4bc8-a6e4-3d774044ff53
+
+	/// Dynamic title for the supplier metric table.
+	measure 'Threshold Table Title' = "Supplier Metrics - suppliers with total cost >= " & FORMAT([Selected Cost Threshold], "#,##0") & "  (" & FORMAT([Suppliers Above Threshold], "#,##0") & " suppliers, " & FORMAT(DIVIDE([Cost Above Threshold], [Total Cost]), "0.0%") & " of cost)"
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: 577e4bd7-3f68-431f-b73b-0f23deb8b4a5
+
+	/// Total Cost divided by the number of invoices.
+	measure 'Avg Cost per Invoice' = DIVIDE([Total Cost], [Invoice Count])
+		formatString: #,##0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: eb3000bc-3354-499b-8a4f-c2549e358c2f
+
+	/// Total Cost for the same period one year earlier.
+	measure 'Cost Same Period LY' = CALCULATE([Total Cost], SAMEPERIODLASTYEAR('gold date_dim_table'[date]))
+		formatString: #,##0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: cd94949f-975f-4c4c-a1e0-13e50dc7b02b
+
+	/// Change in Total Cost against the same period last year.
+	measure 'Cost YoY %' = VAR p = [Cost Same Period LY] RETURN IF(NOT ISBLANK(p) && p <> 0, DIVIDE([Total Cost] - p, ABS(p)))
+		formatString: 0.0%
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: fec0760d-d721-4a1d-8029-88d37fef69f5
+
+	/// Number of GL lines (excluding the AP control line) behind the supplier cost.
+	measure 'GL Line Count' = CALCULATE(COUNTROWS('gold gold_gl_fact_table'), 'gold gold_vendor_fact_table', 'gold gold_gl_fact_table'[postingtype] <> 41)
+		formatString: #,##0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: 32deca77-54e7-4ad0-bf13-b8448010f190
+
+	/// GL line amount (accounting currency) for lines on supplier-invoice vouchers, including the AP control line.
+	measure 'GL Line Amount' = CALCULATE(SUM('gold gold_gl_fact_table'[accounting_currency_amount]), 'gold gold_vendor_fact_table')
+		formatString: #,##0.00;-#,##0.00;0.00
+		displayFolder: Supplier Cost Dashboard\GL Reconciliation
+		lineageTag: 188e8476-828c-4ee3-af4e-47a51f41dec2
+
+	/// Whether the GL line is counted in Total Cost (all lines except the AP control posting, type 41).
+	measure 'GL Line In Cost' = IF(ISBLANK([GL Line Amount]), BLANK(), VAR p = SELECTEDVALUE('gold gold_gl_fact_table'[postingtype]) RETURN IF(p = 41, "No - AP control", "Yes"))
+		displayFolder: Supplier Cost Dashboard\GL Reconciliation
+		lineageTag: 2152801a-9422-4f4d-9928-227c3e976ce6
+
+	/// The part of the GL line amount that is counted in Total Cost (0 for the AP control line).
+	measure 'GL Line Cost Amount' = IF(ISBLANK([GL Line Amount]), BLANK(), CALCULATE([GL Line Amount], 'gold gold_gl_fact_table'[postingtype] <> 41) + 0)
+		formatString: #,##0.00;-#,##0.00;0.00
+		displayFolder: Supplier Cost Dashboard\GL Reconciliation
+		lineageTag: 1f0348c1-71fd-4c56-81b6-2f40b3dfc3dc
+
+	/// Supplier(s) on the vendor invoice linked to the GL line.
+	measure 'GL Line Supplier' = IF(ISBLANK([GL Line Amount]), BLANK(), VAR a = VALUES('gold gold_vendor_fact_table'[vtab_accountnum]) RETURN CONCATENATEX(CALCULATETABLE(VALUES(Supplier[Supplier Label]), TREATAS(a, Supplier[Account Number])), Supplier[Supplier Label], ", "))
+		displayFolder: Supplier Cost Dashboard\GL Reconciliation
+		lineageTag: 81b50fa0-1781-4133-9396-392ad5261866
+
+	/// Vendor invoice number(s) linked to the GL line.
+	measure 'GL Line Invoice' = IF(ISBLANK([GL Line Amount]), BLANK(), CONCATENATEX(VALUES('gold gold_vendor_fact_table'[vijour_invoiceid]), 'gold gold_vendor_fact_table'[vijour_invoiceid], ", "))
+		displayFolder: Supplier Cost Dashboard\GL Reconciliation
+		lineageTag: ac829921-d498-44c2-8825-d19e3f64a081
+
+	/// Absolute invoice-to-GL difference; used to put the largest exceptions first.
+	measure 'Recon Abs Difference' = ABS([Reconciliation Difference])
+		formatString: #,##0;-#,##0;0
+		displayFolder: Supplier Cost Dashboard\GL Reconciliation
+		lineageTag: b04e1f7f-a121-48ff-9671-948670c43a21
+
+	/// Number of invoice vouchers where invoice value and GL posted amount differ by 1 or more.
+	measure 'Vouchers With Difference' = COUNTROWS(FILTER(VALUES('gold gold_vendor_fact_table'[svgje_voucher]), ABS([Reconciliation Difference]) >= 1))
+		formatString: #,##0
+		displayFolder: Supplier Cost Dashboard\GL Reconciliation
+		lineageTag: b7765964-f2e6-4fc3-8324-b6c2e838e729
+
+	/// YTD vs same period last year for Total Cost, with a trend arrow.
+	measure 'Cost YoY Trend' = VAR r = [Reference Date] VAR cur = CALCULATE([Total Cost], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], DATE(YEAR(r),1,1), r)) VAR py = CALCULATE([Total Cost], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], DATE(YEAR(r)-1,1,1), EDATE(r,-12))) RETURN IF(py > 0 && NOT ISBLANK(cur), IF(cur >= py, UNICHAR(9650), UNICHAR(9660)) & " " & FORMAT(ABS(cur - py) / py, "0.0%") & " YTD vs last year")
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: 5fc52f45-802b-49e6-b21c-e88b86eafd60
+
+	/// YTD vs same period last year for invoice count, with a trend arrow.
+	measure 'Invoice YoY Trend' = VAR r = [Reference Date] VAR cur = CALCULATE([Invoice Count], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], DATE(YEAR(r),1,1), r)) VAR py = CALCULATE([Invoice Count], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], DATE(YEAR(r)-1,1,1), EDATE(r,-12))) RETURN IF(py > 0 && NOT ISBLANK(cur), IF(cur >= py, UNICHAR(9650), UNICHAR(9660)) & " " & FORMAT(ABS(cur - py) / py, "0.0%") & " YTD vs last year")
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: 672be796-0dc9-492d-bee7-5e40c4a306b1
+
+	/// YTD vs same period last year for active supplier count, with a trend arrow.
+	measure 'Supplier YoY Trend' = VAR r = [Reference Date] VAR cur = CALCULATE([Total Suppliers], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], DATE(YEAR(r),1,1), r)) VAR py = CALCULATE([Total Suppliers], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], DATE(YEAR(r)-1,1,1), EDATE(r,-12))) RETURN IF(py > 0 && NOT ISBLANK(cur), IF(cur >= py, UNICHAR(9650), UNICHAR(9660)) & " " & FORMAT(ABS(cur - py) / py, "0.0%") & " YTD vs last year")
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: 3f59e10a-28d4-47ec-8465-c545a037908c
+
+	measure 'Color Cost YoY Trend' = IF(ISBLANK([Cost YoY Trend]), "#5B6B7B", IF(LEFT([Cost YoY Trend], 1) = UNICHAR(9650), "#D98E04", "#1E9E6A"))
+		displayFolder: Formatting
+		lineageTag: 6d06f685-0738-4472-bbba-c15ad6451944
+
+	measure 'Color Invoice YoY Trend' = IF(ISBLANK([Invoice YoY Trend]), "#5B6B7B", IF(LEFT([Invoice YoY Trend], 1) = UNICHAR(9650), "#D98E04", "#1E9E6A"))
+		displayFolder: Formatting
+		lineageTag: a6dc12cf-519f-4d23-9606-9af2fe2dc45f
+
+	measure 'Color Supplier YoY Trend' = IF(ISBLANK([Supplier YoY Trend]), "#5B6B7B", IF(LEFT([Supplier YoY Trend], 1) = UNICHAR(9650), "#1E9E6A", "#D98E04"))
+		displayFolder: Formatting
+		lineageTag: 3d2ed502-4a18-458b-9899-dc975bcccb87
+
+	measure 'Prior Month Label' = FORMAT(EDATE([Latest Month Start], -1), "mmm yyyy")
+		displayFolder: Time
+		lineageTag: fb76a209-9464-437c-bd3c-9f692bda16d2
+
+	measure 'Same Month LY Label' = FORMAT(EDATE([Latest Month Start], -12), "mmm yyyy")
+		displayFolder: Time
+		lineageTag: 850c4ea4-3bb7-40c9-b8da-f9212568b52f
+
+	measure 'PYTD Label' = VAR r = [Reference Date] RETURN FORMAT(DATE(YEAR(r) - 1, 1, 1), "d mmm") & " - " & FORMAT(EDATE(r, -12), "d mmm yyyy")
+		displayFolder: Time
+		lineageTag: c73bfa16-8f82-413a-9b8c-cd503f22d24c
+
+	/// Spend in the same calendar month one year before the latest complete month.
+	measure 'Same Month LY Spend' = VAR s = [Latest Month Start] RETURN CALCULATE([Total Spend], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], EDATE(s, -12), EOMONTH(s, -12)))
+		formatString: #,##0
+		displayFolder: Time
+		lineageTag: 63635ce8-1300-4546-b51a-01764c4a133c
+
+	/// Latest month vs prior month, with arrow.
+	measure 'MoM Trend' = VAR c = [Latest Month Spend] VAR p = [Prior Month Spend] RETURN IF(p > 0 && NOT ISBLANK(c), [Latest Month Label] & "  " & IF(c >= p, UNICHAR(9650), UNICHAR(9660)) & " " & FORMAT(ABS(c - p) / p, "0.0%") & " vs " & [Prior Month Label])
+		displayFolder: Trend
+		lineageTag: 0b8206b4-6f72-4587-ae51-5cd2b5a3e795
+
+	/// Latest month vs same month last year, with arrow.
+	measure 'YoY Month Trend' = VAR c = [Latest Month Spend] VAR p = [Same Month LY Spend] RETURN IF(p > 0 && NOT ISBLANK(c), [Same Month LY Label] & "  " & IF(c >= p, UNICHAR(9650), UNICHAR(9660)) & " " & FORMAT(ABS(c - p) / p, "0.0%") & " YoY")
+		displayFolder: Trend
+		lineageTag: 716591df-cf12-4167-b138-bdf9552f61f3
+
+	/// YTD vs prior-year YTD, with arrow.
+	measure 'YoY YTD Trend' = VAR c = [YTD Spend] VAR p = [PYTD Spend] RETURN IF(p > 0 && NOT ISBLANK(c), IF(c >= p, UNICHAR(9650), UNICHAR(9660)) & " " & FORMAT(ABS(c - p) / p, "0.0%") & " vs prior-year YTD")
+		displayFolder: Trend
+		lineageTag: aa90c509-89f2-41ce-9837-2cdc64127631
+
+	measure 'Color MoM Trend' = IF(ISBLANK([MoM Trend]), "#5B6B7B", IF(CONTAINSSTRING([MoM Trend], UNICHAR(9650)), "#D98E04", "#1E9E6A"))
+		displayFolder: Formatting
+		lineageTag: af94124d-27b3-4544-b22c-924c6350d66e
+
+	measure 'Color YoY Month Trend' = IF(ISBLANK([YoY Month Trend]), "#5B6B7B", IF(CONTAINSSTRING([YoY Month Trend], UNICHAR(9650)), "#D98E04", "#1E9E6A"))
+		displayFolder: Formatting
+		lineageTag: 4b364b6a-9790-4f6b-83ee-6f6b0f097b85
+
+	measure 'Color YoY YTD Trend' = IF(ISBLANK([YoY YTD Trend]), "#5B6B7B", IF(CONTAINSSTRING([YoY YTD Trend], UNICHAR(9650)), "#D98E04", "#1E9E6A"))
+		displayFolder: Formatting
+		lineageTag: 73b90f7a-ee67-45c6-97b9-19b93d661bbf
+
+	/// Average Total Cost of the month and the two months before it; smooths the monthly cost trend.
+	measure 'Cost 3M Moving Avg' = VAR m = EOMONTH(MAX('gold date_dim_table'[date]), 0) RETURN DIVIDE(CALCULATE([Total Cost], REMOVEFILTERS('gold date_dim_table'), DATESBETWEEN('gold date_dim_table'[date], EDATE(DATE(YEAR(m), MONTH(m), 1), -2), m)), 3)
+		formatString: #,##0
+		displayFolder: Supplier Cost Dashboard
+		lineageTag: b39cef6d-e9e4-453d-9409-9f8b3281406b
+
+	column Placeholder
+		lineageTag: 1c791e95-5f3d-48a6-ba02-212594ce81d3
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition '_Supplier Measures' = calculated
+		mode: import
+		source = ROW("Placeholder", BLANK())
+
